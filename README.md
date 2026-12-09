@@ -121,12 +121,15 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 ├── samples/                             # 66 ảnh chứng từ mẫu (invoice/, receipt/, form/)
 ├── tests/                               # Unit tests tự động (pytest) kiểm chứng toàn bộ logic
 └── docs/
+    ├── BaoCao_CuoiKy_24110246_DocDigitize_Textract.pdf  # Báo cáo cuối kỳ hoàn chỉnh (PDF A4 — 19 trang)
+    ├── final-report.md                  # Báo cáo cuối kỳ bản Markdown đầy đủ số liệu & ảnh
     ├── architecture.png                 # Sơ đồ kiến trúc độ phân giải cao
     ├── render_architecture.py           # Script xuất sơ đồ kiến trúc
     ├── retention-deletion.md            # Chính sách Retention, Right-to-Delete & Crypto-shredding
-    ├── dr-drill-report.md               # Biên bản diễn tập DR kèm bảng tính RPO/RTO
+    ├── dr-drill-report.md               # Biên bản diễn tập DR kèm bảng tính RPO/RTO thực đo
+    ├── dr-drill-log.txt                 # Log UTC thực thi diễn tập DR trên AWS Learner Lab
     ├── worklog/                         # Nhật ký công việc cá nhân tuần 1–4 (>= 8h/tuần)
-    └── screenshots/                     # Minh chứng AWS Console & CLI (Account ID + Region + UTC)
+    └── screenshots/                     # Đủ 11 ảnh minh chứng AWS Console & CLI (01..11)
 ```
 
 ---
@@ -200,7 +203,20 @@ bash infra/cleanup.sh --delete-kms
 
 ---
 
-## 5. Dự toán Chi phí (4 tuần trên `us-east-1`)
+## 5. Kết quả Thực nghiệm trên AWS Learner Lab (`550016903850` / `us-east-1`)
+
+| Hạng mục kiểm chứng | Kết quả thực đo | Minh chứng |
+| :--- | :--- | :--- |
+| **Bảo mật S3 KMS 4 lớp** | PASS 3/3 (chặn upload thiếu header & `AES256`; cho phép `aws:kms` + CMK, `BucketKey=True`) | [03-s3-security-test.png](docs/screenshots/03-s3-security-test.png) |
+| **Xử lý Batch 66 tài liệu** | 66/66 thành công (`39 PROCESSED`, `27 NEEDS_REVIEW` = `40.91%`, `0 FAILED`) | [05-pipeline-processed-vs-review.png](docs/screenshots/05-pipeline-processed-vs-review.png), [08-csv-exports.png](docs/screenshots/08-csv-exports.png) |
+| **Độ chính xác OCR (66 docs)** | **Macro Precision:** `0.9669` \| **Macro Recall:** `0.9646` \| **Macro F1:** **`0.9658`** | [per_field_metrics.csv](eval/results/per_field_metrics.csv), [09-eval-66-docs.png](docs/screenshots/09-eval-66-docs.png) |
+| **Quality Gate Error Catch Rate** | **`76.92%`** (`error_and_flagged=10`, `error_not_flagged=3`, `clean_and_flagged=17`, `clean_not_flagged=36`) | [06-sns-email-alert.png](docs/screenshots/06-sns-email-alert.png), [07-cloudwatch-dashboard-alarms.png](docs/screenshots/07-cloudwatch-dashboard-alarms.png) |
+| **Diễn tập DR (DynamoDB PITR)** | **SHA-256 Match: 100%** (`66:6d942346...`) \| **Actual RPO:** `296.64s` \| **Actual RTO:** `291s` | [dr-drill-report.md](docs/dr-drill-report.md), [10-dr-drill-pitr.png](docs/screenshots/10-dr-drill-pitr.png) |
+| **Dọn dẹp tài nguyên** | Đã dọn sạch S3, DynamoDB, Lambda, SNS, CloudWatch (`cleanup.sh`) | [11-billing-and-cleanup.png](docs/screenshots/11-billing-and-cleanup.png) |
+
+---
+
+## 6. Dự toán Chi phí (4 tuần trên `us-east-1`)
 
 | Dịch vụ AWS | Khối lượng ước tính | Chi phí dự kiến |
 | :--- | :--- | :---: |
@@ -213,7 +229,7 @@ bash infra/cleanup.sh --delete-kms
 
 ---
 
-## 6. Khai báo sử dụng AI (AI Assistance Declaration)
+## 7. Khai báo sử dụng AI (AI Assistance Declaration)
 
 | Hạng mục | Công cụ AI tham khảo | Mức độ sử dụng | Người chịu trách nhiệm giải thích & kiểm chứng |
 | :--- | :--- | :--- | :--- |

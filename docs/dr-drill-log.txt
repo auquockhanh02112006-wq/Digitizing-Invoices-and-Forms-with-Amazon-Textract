@@ -1,0 +1,19 @@
+2026-12-09T14:48:43Z | === START DYNAMODB PITR DR DRILL ===
+2026-12-09T14:48:43Z | Region=us-east-1 | Project=DocDigitize-Textract | Owner=24110246 | SourceTable=Documents
+{
+    "UserId": "AROAYAD4P5KVLMHHYWOHL:user5779302=24110246@student.hcmute.edu.vn",
+    "Account": "550016903850",
+    "Arn": "arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn"
+}
+2026-12-09T14:48:48Z | BASELINE Snapshot (count:sha256) = 66:6d94234675d9a825f31adf1f3b4ae0c988859257dde7b3cff00b931b54698de6
+2026-12-09T14:48:48Z | Waiting 330s to ensure PITR LatestRestorableDateTime captures all items...
+2026-12-09T14:54:21Z | Safe RESTORE_POINT (LatestRestorableDateTime) = 2026-12-09T21:49:22.485000+07:00
+2026-12-09T14:54:23Z | SIMULATED FAILURE at 2026-12-09T14:54:21Z (LatestRestorableDateTime=2026-12-09T21:49:24.358000+07:00, Actual RPO=296.64s)
+Deleted 66 items from Documents
+2026-12-09T14:54:32Z | Post-failure Snapshot = 0:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+2026-12-09T14:54:32Z | Triggering restore-table-to-point-in-time -> Documents-restored
+2026-12-09T14:58:57Z | Restored table Documents-restored is ACTIVE (Restore API duration = 265s)
+2026-12-09T14:59:00Z | RESTORED Snapshot (count:sha256) = 66:6d94234675d9a825f31adf1f3b4ae0c988859257dde7b3cff00b931b54698de6
+2026-12-09T14:59:00Z | INTEGRITY CHECK PASSED: 100% Item Count & SHA-256 Hash Match!
+2026-12-09T14:59:12Z | SERVICE CUTOVER COMPLETED. Actual RPO = 296.64 seconds | Actual RTO = 291 seconds
+2026-12-09T14:59:12Z | === END DYNAMODB PITR DR DRILL ===

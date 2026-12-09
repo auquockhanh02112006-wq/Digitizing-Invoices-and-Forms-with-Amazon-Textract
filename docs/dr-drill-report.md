@@ -28,21 +28,21 @@
 
 ---
 
-## 3. Kết quả Diễn tập Thực tế *(Điền số liệu từ `docs/dr-drill-log.txt` sau khi chạy trên Learner Lab)*
+## 3. Kết quả Diễn tập Thực tế *(Trích xuất từ [docs/dr-drill-log.txt](dr-drill-log.txt) chạy trên AWS Academy Learner Lab)*
 
 | Mốc sự kiện / Chỉ số | Giá trị thực đo (UTC / Kết quả) | Ghi chú |
 | :--- | :--- | :--- |
-| **AWS Account ID & Region** | `[Điền từ sts get-caller-identity]` (`us-east-1`) | Xác nhận môi trường thực thi |
-| **Baseline Snapshot (`Count:SHA-256`)** | `66:<baseline-sha256>` | Chụp trước khi giả lập xóa |
-| **Safe `RESTORE_POINT`** | `[YYYY-MM-DDTHH:MM:SSZ]` | Lấy từ `LatestRestorableDateTime` |
-| **Thời điểm sự cố (`T_FAIL`)** | `[YYYY-MM-DDTHH:MM:SSZ]` | Ngay trước lệnh xóa hàng loạt |
-| **Post-Failure Snapshot** | `0:<empty-list-sha256>` | Xác nhận bảng chính bị xóa sạch |
-| **Thời gian Restore API (`ACTIVE`)** | `[X] giây` | Polling 10s (tránh timeout 500s) |
-| **Restored Snapshot (`Count:SHA-256`)** | `66:<restored-sha256>` | So sánh với Baseline |
-| **Kết quả đối chiếu SHA-256** | `[ ] PASS (100% Match)` | Khớp hoàn toàn cả số lượng lẫn nội dung |
-| **Re-apply Tags + PITR + TTL + Cutover** | `[ ] DONE` | Cập nhật `TABLE_NAME=Documents-restored` |
-| **Actual RPO** | `[X] giây` | `T_FAIL - LatestRestorableDateTime` |
-| **Actual RTO** | `[Y] giây (~Z phút)` | `T_CUTOVER_DONE - T_FAIL` |
+| **AWS Account ID & Region** | `550016903850` (`us-east-1`) | `voclabs/user5779302=24110246@student.hcmute.edu.vn` |
+| **Baseline Snapshot (`Count:SHA-256`)** | `66:6d94234675d9a825f31adf1f3b4ae0c988859257dde7b3cff00b931b54698de6` | Chụp lúc `2026-12-09T14:48:48Z` trước khi giả lập xóa |
+| **Safe `RESTORE_POINT`** | `2026-12-09T21:49:22.485000+07:00` (`14:49:22Z`) | Lấy từ `LatestRestorableDateTime` sau 330s chờ PITR |
+| **Thời điểm sự cố (`T_FAIL`)** | `2026-12-09T14:54:21Z` | Ngay trước lệnh xóa hàng loạt 66 bản ghi khỏi `Documents` |
+| **Post-Failure Snapshot** | `0:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945` | Xác nhận bảng chính bị xóa sạch (`0` items) lúc `14:54:32Z` |
+| **Thời gian Restore API (`ACTIVE`)** | `265 giây` (~4.42 phút) | Polling 10s (`14:54:32Z` → `14:58:57Z`) |
+| **Restored Snapshot (`Count:SHA-256`)** | `66:6d94234675d9a825f31adf1f3b4ae0c988859257dde7b3cff00b931b54698de6` | So sánh trực tiếp với Baseline |
+| **Kết quả đối chiếu SHA-256** | `[x] PASS (100% Match)` | Khớp hoàn toàn cả 66 bản ghi lẫn nội dung từng byte |
+| **Re-apply Tags + PITR + TTL + Cutover** | `[x] DONE` (`14:59:12Z`) | Đã bật CMK, Tags, PITR, TTL và cutover 2 Lambda sang `Documents-restored` |
+| **Actual RPO** | **`296.64 giây`** (~4.94 phút) | `T_FAIL - LatestRestorableDateTime` (`14:49:24.358Z` tại thời điểm sự cố) |
+| **Actual RTO** | **`291 giây`** (~4.85 phút) | `T_CUTOVER_DONE - T_FAIL` (đạt mục tiêu RTO < 15 phút) |
 
 ---
 
