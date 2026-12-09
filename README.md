@@ -121,7 +121,7 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 ├── samples/                             # 66 ảnh chứng từ mẫu (invoice/, receipt/, form/)
 ├── tests/                               # Unit tests tự động (pytest) kiểm chứng toàn bộ logic
 └── docs/
-    ├── BaoCao_Tuan_24110246.pdf         # Báo cáo tiến độ tuần (PDF A4 trắng-đen, ảnh gốc rời)
+    ├── Baocao_Tuan1.pdf                 # Báo cáo Tuần 1 (PDF A4 trắng-đen, ảnh gốc rời)
     ├── weekly-report.md                 # Báo cáo tiến độ tuần bản Markdown
     ├── architecture.png                 # Sơ đồ kiến trúc độ phân giải cao
     ├── render_architecture.py           # Script xuất sơ đồ kiến trúc

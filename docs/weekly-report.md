@@ -1,4 +1,4 @@
-# BÁO CÁO TIẾN ĐỘ TUẦN — HỌC PHẦN CLOUD COMPUTING
+# BÁO CÁO TUẦN 1 — HỌC PHẦN CLOUD COMPUTING
 
 - **Đề tài:** Digitizing Invoices and Forms with Amazon Textract (Nhóm chủ đề: AI/ML)
 - **Sinh viên thực hiện:** Âu Quốc Khánh — MSSV: `24110246` (Cá nhân / Solo)
