@@ -1,0 +1,14 @@
+{
+  "file": "RCP_010.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Weaver-Howard Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9010",
+    "INVOICE_RECEIPT_DATE": "11/27/2026",
+    "SUBTOTAL": "38.18",
+    "TAX": "3.05",
+    "TOTAL": "41.23"
+  }
+}

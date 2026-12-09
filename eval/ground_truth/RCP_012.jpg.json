@@ -1,0 +1,14 @@
+{
+  "file": "RCP_012.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Jackson, Black and White Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9012",
+    "INVOICE_RECEIPT_DATE": "12/05/2026",
+    "SUBTOTAL": "68.80",
+    "TAX": "5.50",
+    "TOTAL": "74.30"
+  }
+}

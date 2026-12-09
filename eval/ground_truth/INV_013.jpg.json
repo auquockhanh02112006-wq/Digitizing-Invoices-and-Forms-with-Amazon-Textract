@@ -1,0 +1,14 @@
+{
+  "file": "INV_013.jpg",
+  "doc_type": "invoice",
+  "layout": "standard",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Parrish-Reyes",
+    "INVOICE_RECEIPT_ID": "INV-2026-013",
+    "INVOICE_RECEIPT_DATE": "10/28/2026",
+    "SUBTOTAL": "1771.06",
+    "TAX": "177.11",
+    "TOTAL": "1948.17"
+  }
+}

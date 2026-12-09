@@ -1,0 +1,14 @@
+{
+  "file": "FRM_008.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Mackenzie Randall",
+    "Applicant ID": "EMP-202608",
+    "Department": "Security Audit",
+    "Request Date": "12/01/2026",
+    "Estimated Budget": "1736.63",
+    "Urgent Request": "SELECTED"
+  }
+}

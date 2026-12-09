@@ -1,0 +1,14 @@
+{
+  "file": "RCP_005.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Ortiz, Johnson and Thompson Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9005",
+    "INVOICE_RECEIPT_DATE": "11/23/2026",
+    "SUBTOTAL": "64.94",
+    "TAX": "5.20",
+    "TOTAL": "70.14"
+  }
+}

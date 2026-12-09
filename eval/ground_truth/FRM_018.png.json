@@ -1,0 +1,14 @@
+{
+  "file": "FRM_018.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Terri Clark",
+    "Applicant ID": "EMP-202618",
+    "Department": "AI Research",
+    "Request Date": "11/26/2026",
+    "Estimated Budget": "575.21",
+    "Urgent Request": "SELECTED"
+  }
+}

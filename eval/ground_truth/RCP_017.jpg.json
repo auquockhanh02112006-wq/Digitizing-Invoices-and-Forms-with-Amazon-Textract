@@ -1,0 +1,14 @@
+{
+  "file": "RCP_017.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Blankenship-Martinez Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9017",
+    "INVOICE_RECEIPT_DATE": "12/04/2026",
+    "SUBTOTAL": "91.67",
+    "TAX": "7.33",
+    "TOTAL": "99.00"
+  }
+}

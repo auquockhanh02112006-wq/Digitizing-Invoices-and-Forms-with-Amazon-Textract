@@ -1,0 +1,14 @@
+{
+  "file": "INV_004.jpg",
+  "doc_type": "invoice",
+  "layout": "standard",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Trujillo, Johnston and Cannon",
+    "INVOICE_RECEIPT_ID": "INV-2026-004",
+    "INVOICE_RECEIPT_DATE": "10/14/2026",
+    "SUBTOTAL": "1977.64",
+    "TAX": "197.76",
+    "TOTAL": "2175.40"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "INV_003.jpg",
+  "doc_type": "invoice",
+  "layout": "two_column_tax",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Moran, Parker and Abbott",
+    "INVOICE_RECEIPT_ID": "INV-2026-003",
+    "INVOICE_RECEIPT_DATE": "11/14/2026",
+    "SUBTOTAL": "1066.35",
+    "TAX": "106.63",
+    "TOTAL": "1172.98"
+  }
+}

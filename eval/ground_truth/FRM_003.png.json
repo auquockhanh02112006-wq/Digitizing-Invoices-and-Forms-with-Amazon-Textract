@@ -1,0 +1,14 @@
+{
+  "file": "FRM_003.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Jill Thomas",
+    "Applicant ID": "EMP-202603",
+    "Department": "Cloud Engineering",
+    "Request Date": "11/24/2026",
+    "Estimated Budget": "2042.03",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

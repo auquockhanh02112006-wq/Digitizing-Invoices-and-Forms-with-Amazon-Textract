@@ -1,0 +1,14 @@
+{
+  "file": "RCP_004.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Hernandez-English Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9004",
+    "INVOICE_RECEIPT_DATE": "11/26/2026",
+    "SUBTOTAL": "106.44",
+    "TAX": "8.52",
+    "TOTAL": "114.96"
+  }
+}

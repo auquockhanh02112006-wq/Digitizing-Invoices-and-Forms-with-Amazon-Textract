@@ -1,0 +1,14 @@
+{
+  "file": "FRM_017.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Alexandra Davis",
+    "Applicant ID": "EMP-202617",
+    "Department": "Finance Ops",
+    "Request Date": "11/10/2026",
+    "Estimated Budget": "654.19",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

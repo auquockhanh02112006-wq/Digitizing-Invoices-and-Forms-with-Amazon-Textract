@@ -1,0 +1,14 @@
+{
+  "file": "RCP_016.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "James PLC Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9016",
+    "INVOICE_RECEIPT_DATE": "11/23/2026",
+    "SUBTOTAL": "95.59",
+    "TAX": "7.65",
+    "TOTAL": "103.24"
+  }
+}

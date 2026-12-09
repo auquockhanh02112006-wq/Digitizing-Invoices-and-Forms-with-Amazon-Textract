@@ -1,0 +1,14 @@
+{
+  "file": "FRM_013.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Gina Johnson",
+    "Applicant ID": "EMP-202613",
+    "Department": "Cloud Engineering",
+    "Request Date": "11/04/2026",
+    "Estimated Budget": "2996.67",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

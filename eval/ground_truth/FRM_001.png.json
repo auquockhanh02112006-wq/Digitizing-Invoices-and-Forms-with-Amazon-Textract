@@ -1,0 +1,14 @@
+{
+  "file": "FRM_001.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Patrick Douglas",
+    "Applicant ID": "EMP-202601",
+    "Department": "Cloud Engineering",
+    "Request Date": "10/31/2026",
+    "Estimated Budget": "2550.75",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

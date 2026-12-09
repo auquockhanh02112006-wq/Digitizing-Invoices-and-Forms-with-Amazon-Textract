@@ -1,0 +1,14 @@
+{
+  "file": "INV_010.jpg",
+  "doc_type": "invoice",
+  "layout": "standard",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Williams LLC",
+    "INVOICE_RECEIPT_ID": "INV-2026-010",
+    "INVOICE_RECEIPT_DATE": "11/13/2026",
+    "SUBTOTAL": "1550.79",
+    "TAX": "155.08",
+    "TOTAL": "1705.87"
+  }
+}

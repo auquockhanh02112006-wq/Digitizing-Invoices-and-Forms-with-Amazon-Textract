@@ -1,0 +1,14 @@
+{
+  "file": "INV_006.jpg",
+  "doc_type": "invoice",
+  "layout": "two_column_tax",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Hernandez PLC",
+    "INVOICE_RECEIPT_ID": "INV-2026-006",
+    "INVOICE_RECEIPT_DATE": "11/23/2026",
+    "SUBTOTAL": "2841.40",
+    "TAX": "284.14",
+    "TOTAL": "3125.54"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "FRM_015.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Daniel Bryant",
+    "Applicant ID": "EMP-202615",
+    "Department": "Finance Ops",
+    "Request Date": "11/07/2026",
+    "Estimated Budget": "2902.45",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

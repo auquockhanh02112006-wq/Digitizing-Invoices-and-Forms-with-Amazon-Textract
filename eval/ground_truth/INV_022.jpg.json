@@ -1,0 +1,14 @@
+{
+  "file": "INV_022.jpg",
+  "doc_type": "invoice",
+  "layout": "standard",
+  "heavy_noise": true,
+  "fields": {
+    "VENDOR_NAME": "Meyer, Paul and Brown",
+    "INVOICE_RECEIPT_ID": "INV-2026-022",
+    "INVOICE_RECEIPT_DATE": "10/11/2026",
+    "SUBTOTAL": "1038.60",
+    "TAX": "103.86",
+    "TOTAL": "1142.46"
+  }
+}

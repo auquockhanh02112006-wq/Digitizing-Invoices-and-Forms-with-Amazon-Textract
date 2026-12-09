@@ -1,0 +1,14 @@
+{
+  "file": "FRM_005.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Edward Ellis",
+    "Applicant ID": "EMP-202605",
+    "Department": "Finance Ops",
+    "Request Date": "11/13/2026",
+    "Estimated Budget": "2796.24",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

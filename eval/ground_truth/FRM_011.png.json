@@ -1,0 +1,14 @@
+{
+  "file": "FRM_011.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Darlene Cook",
+    "Applicant ID": "EMP-202611",
+    "Department": "Security Audit",
+    "Request Date": "11/25/2026",
+    "Estimated Budget": "2427.03",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

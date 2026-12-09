@@ -1,0 +1,14 @@
+{
+  "file": "RCP_011.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Boone Ltd Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9011",
+    "INVOICE_RECEIPT_DATE": "12/02/2026",
+    "SUBTOTAL": "61.48",
+    "TAX": "4.92",
+    "TOTAL": "66.40"
+  }
+}

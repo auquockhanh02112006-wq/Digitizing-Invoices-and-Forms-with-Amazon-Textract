@@ -1,0 +1,14 @@
+{
+  "file": "INV_018.jpg",
+  "doc_type": "invoice",
+  "layout": "two_column_tax",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Lawson-Pena",
+    "INVOICE_RECEIPT_ID": "INV-2026-018",
+    "INVOICE_RECEIPT_DATE": "12/08/2026",
+    "SUBTOTAL": "1111.60",
+    "TAX": "111.16",
+    "TOTAL": "1222.76"
+  }
+}

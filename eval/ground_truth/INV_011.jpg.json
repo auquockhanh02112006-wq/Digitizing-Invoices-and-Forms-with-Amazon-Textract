@@ -1,0 +1,14 @@
+{
+  "file": "INV_011.jpg",
+  "doc_type": "invoice",
+  "layout": "boxed_banner",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Duncan-Ballard",
+    "INVOICE_RECEIPT_ID": "INV-2026-011",
+    "INVOICE_RECEIPT_DATE": "10/24/2026",
+    "SUBTOTAL": "1514.20",
+    "TAX": "151.42",
+    "TOTAL": "1665.62"
+  }
+}

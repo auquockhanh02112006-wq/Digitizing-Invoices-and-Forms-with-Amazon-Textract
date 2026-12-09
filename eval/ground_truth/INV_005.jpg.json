@@ -1,0 +1,14 @@
+{
+  "file": "INV_005.jpg",
+  "doc_type": "invoice",
+  "layout": "boxed_banner",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Sims Group",
+    "INVOICE_RECEIPT_ID": "INV-2026-005",
+    "INVOICE_RECEIPT_DATE": "11/24/2026",
+    "SUBTOTAL": "793.00",
+    "TAX": "79.30",
+    "TOTAL": "872.30"
+  }
+}

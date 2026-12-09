@@ -1,0 +1,14 @@
+{
+  "file": "RCP_008.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Stanley, Sanford and Garcia Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9008",
+    "INVOICE_RECEIPT_DATE": "11/15/2026",
+    "SUBTOTAL": "78.21",
+    "TAX": "6.26",
+    "TOTAL": "84.47"
+  }
+}

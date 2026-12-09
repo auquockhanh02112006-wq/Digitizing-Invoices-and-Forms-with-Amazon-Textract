@@ -1,0 +1,14 @@
+{
+  "file": "FRM_020.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": true,
+  "fields": {
+    "Full Name": "Leah Anderson",
+    "Applicant ID": "EMP-202620",
+    "Department": "Finance Ops",
+    "Request Date": "10/26/2026",
+    "Estimated Budget": "2221.54",
+    "Urgent Request": "SELECTED"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "RCP_006.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Taylor-Stevenson Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9006",
+    "INVOICE_RECEIPT_DATE": "11/09/2026",
+    "SUBTOTAL": "87.44",
+    "TAX": "7.00",
+    "TOTAL": "94.44"
+  }
+}

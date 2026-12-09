@@ -1,0 +1,14 @@
+{
+  "file": "RCP_001.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Ho Group Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9001",
+    "INVOICE_RECEIPT_DATE": "11/26/2026",
+    "SUBTOTAL": "80.22",
+    "TAX": "6.42",
+    "TOTAL": "86.64"
+  }
+}

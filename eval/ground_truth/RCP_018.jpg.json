@@ -1,0 +1,14 @@
+{
+  "file": "RCP_018.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Ochoa, Hardin and Reed Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9018",
+    "INVOICE_RECEIPT_DATE": "11/12/2026",
+    "SUBTOTAL": "93.57",
+    "TAX": "7.49",
+    "TOTAL": "101.06"
+  }
+}

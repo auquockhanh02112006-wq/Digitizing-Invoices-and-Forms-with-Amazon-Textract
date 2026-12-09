@@ -1,0 +1,14 @@
+{
+  "file": "FRM_006.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Joshua Murphy",
+    "Applicant ID": "EMP-202606",
+    "Department": "AI Research",
+    "Request Date": "11/13/2026",
+    "Estimated Budget": "2862.80",
+    "Urgent Request": "SELECTED"
+  }
+}

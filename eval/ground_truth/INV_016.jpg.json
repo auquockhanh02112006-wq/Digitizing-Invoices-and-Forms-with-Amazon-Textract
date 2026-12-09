@@ -1,0 +1,14 @@
+{
+  "file": "INV_016.jpg",
+  "doc_type": "invoice",
+  "layout": "standard",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Jackson-Cohen",
+    "INVOICE_RECEIPT_ID": "INV-2026-016",
+    "INVOICE_RECEIPT_DATE": "11/13/2026",
+    "SUBTOTAL": "2035.28",
+    "TAX": "203.53",
+    "TOTAL": "2238.81"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "RCP_022.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": true,
+  "fields": {
+    "VENDOR_NAME": "Decker-Lawrence Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9022",
+    "INVOICE_RECEIPT_DATE": "11/19/2026",
+    "SUBTOTAL": "54.29",
+    "TAX": "4.34",
+    "TOTAL": "58.63"
+  }
+}

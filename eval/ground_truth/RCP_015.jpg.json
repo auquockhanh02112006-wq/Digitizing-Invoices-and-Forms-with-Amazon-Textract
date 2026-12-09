@@ -1,0 +1,14 @@
+{
+  "file": "RCP_015.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Mercer Group Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9015",
+    "INVOICE_RECEIPT_DATE": "11/14/2026",
+    "SUBTOTAL": "103.40",
+    "TAX": "8.27",
+    "TOTAL": "111.67"
+  }
+}

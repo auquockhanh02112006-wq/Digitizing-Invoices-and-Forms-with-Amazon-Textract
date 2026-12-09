@@ -1,0 +1,14 @@
+{
+  "file": "INV_002.jpg",
+  "doc_type": "invoice",
+  "layout": "boxed_banner",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Bailey-Duarte",
+    "INVOICE_RECEIPT_ID": "INV-2026-002",
+    "INVOICE_RECEIPT_DATE": "11/13/2026",
+    "SUBTOTAL": "2889.62",
+    "TAX": "288.96",
+    "TOTAL": "3178.58"
+  }
+}

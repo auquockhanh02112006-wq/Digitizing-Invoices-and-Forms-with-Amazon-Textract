@@ -1,0 +1,14 @@
+{
+  "file": "FRM_004.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Gary Thomas",
+    "Applicant ID": "EMP-202604",
+    "Department": "Security Audit",
+    "Request Date": "12/01/2026",
+    "Estimated Budget": "363.23",
+    "Urgent Request": "SELECTED"
+  }
+}

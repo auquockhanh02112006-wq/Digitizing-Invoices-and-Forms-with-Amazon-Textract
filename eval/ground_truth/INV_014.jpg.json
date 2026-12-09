@@ -1,0 +1,14 @@
+{
+  "file": "INV_014.jpg",
+  "doc_type": "invoice",
+  "layout": "boxed_banner",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Rose PLC",
+    "INVOICE_RECEIPT_ID": "INV-2026-014",
+    "INVOICE_RECEIPT_DATE": "11/05/2026",
+    "SUBTOTAL": "830.58",
+    "TAX": "83.06",
+    "TOTAL": "913.64"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "FRM_014.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Mary Mcmahon",
+    "Applicant ID": "EMP-202614",
+    "Department": "AI Research",
+    "Request Date": "11/09/2026",
+    "Estimated Budget": "1803.36",
+    "Urgent Request": "SELECTED"
+  }
+}

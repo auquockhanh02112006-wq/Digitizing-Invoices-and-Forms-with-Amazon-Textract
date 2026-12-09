@@ -1,0 +1,14 @@
+{
+  "file": "INV_017.jpg",
+  "doc_type": "invoice",
+  "layout": "boxed_banner",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Jenkins LLC",
+    "INVOICE_RECEIPT_ID": "INV-2026-017",
+    "INVOICE_RECEIPT_DATE": "11/19/2026",
+    "SUBTOTAL": "1675.41",
+    "TAX": "167.54",
+    "TOTAL": "1842.95"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "RCP_003.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Shepherd, Prince and Nunez Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9003",
+    "INVOICE_RECEIPT_DATE": "11/24/2026",
+    "SUBTOTAL": "96.60",
+    "TAX": "7.73",
+    "TOTAL": "104.33"
+  }
+}

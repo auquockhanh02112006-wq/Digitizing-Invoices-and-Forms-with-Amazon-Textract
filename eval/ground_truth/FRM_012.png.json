@@ -1,0 +1,14 @@
+{
+  "file": "FRM_012.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Sandra Pham",
+    "Applicant ID": "EMP-202612",
+    "Department": "AI Research",
+    "Request Date": "12/05/2026",
+    "Estimated Budget": "1730.83",
+    "Urgent Request": "SELECTED"
+  }
+}

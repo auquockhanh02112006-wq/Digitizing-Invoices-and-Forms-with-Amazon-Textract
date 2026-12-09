@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Packaged Lambda artifacts (built dynamically by infra/05_lambda.sh)
+lambda/*.zip
+
+# Runtime & local infrastructure state (generated per AWS Learner Lab session)
+infra/.bucket_name
+infra/.rendered-*.json
+infra/.env.local
+*.log
+
+# Local reference plan (keep local only, do not push)
+Digitizing_Invoices_Forms_Amazon_Textract.md
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

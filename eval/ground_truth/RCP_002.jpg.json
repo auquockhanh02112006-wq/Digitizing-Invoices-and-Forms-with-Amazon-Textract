@@ -1,0 +1,14 @@
+{
+  "file": "RCP_002.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Cooper-Harris Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9002",
+    "INVOICE_RECEIPT_DATE": "11/26/2026",
+    "SUBTOTAL": "82.25",
+    "TAX": "6.58",
+    "TOTAL": "88.83"
+  }
+}

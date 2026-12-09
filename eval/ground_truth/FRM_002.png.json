@@ -1,0 +1,14 @@
+{
+  "file": "FRM_002.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Gary Wilson",
+    "Applicant ID": "EMP-202602",
+    "Department": "AI Research",
+    "Request Date": "11/06/2026",
+    "Estimated Budget": "1154.00",
+    "Urgent Request": "SELECTED"
+  }
+}

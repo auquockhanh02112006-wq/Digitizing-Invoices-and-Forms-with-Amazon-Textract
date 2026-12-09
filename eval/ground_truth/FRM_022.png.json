@@ -1,0 +1,14 @@
+{
+  "file": "FRM_022.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": true,
+  "fields": {
+    "Full Name": "Crystal Harding",
+    "Applicant ID": "EMP-202622",
+    "Department": "Cloud Engineering",
+    "Request Date": "11/16/2026",
+    "Estimated Budget": "1230.39",
+    "Urgent Request": "SELECTED"
+  }
+}

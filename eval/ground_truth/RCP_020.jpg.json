@@ -1,0 +1,14 @@
+{
+  "file": "RCP_020.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": true,
+  "fields": {
+    "VENDOR_NAME": "Hoffman, Morris and Villanueva Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9020",
+    "INVOICE_RECEIPT_DATE": "12/02/2026",
+    "SUBTOTAL": "88.78",
+    "TAX": "7.10",
+    "TOTAL": "95.88"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "FRM_010.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "James Thompson",
+    "Applicant ID": "EMP-202610",
+    "Department": "Cloud Engineering",
+    "Request Date": "11/06/2026",
+    "Estimated Budget": "2861.24",
+    "Urgent Request": "SELECTED"
+  }
+}

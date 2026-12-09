@@ -1,0 +1,14 @@
+{
+  "file": "INV_019.jpg",
+  "doc_type": "invoice",
+  "layout": "standard",
+  "heavy_noise": true,
+  "fields": {
+    "VENDOR_NAME": "Espinoza, Johns and Campbell",
+    "INVOICE_RECEIPT_ID": "INV-2026-019",
+    "INVOICE_RECEIPT_DATE": "11/11/2026",
+    "SUBTOTAL": "675.73",
+    "TAX": "67.57",
+    "TOTAL": "743.30"
+  }
+}

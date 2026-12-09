@@ -1,0 +1,14 @@
+{
+  "file": "RCP_021.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": true,
+  "fields": {
+    "VENDOR_NAME": "Drake and Sons Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9021",
+    "INVOICE_RECEIPT_DATE": "11/25/2026",
+    "SUBTOTAL": "48.07",
+    "TAX": "3.85",
+    "TOTAL": "51.92"
+  }
+}

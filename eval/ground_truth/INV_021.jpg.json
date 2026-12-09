@@ -1,0 +1,14 @@
+{
+  "file": "INV_021.jpg",
+  "doc_type": "invoice",
+  "layout": "two_column_tax",
+  "heavy_noise": true,
+  "fields": {
+    "VENDOR_NAME": "Johnson, Love and Weaver",
+    "INVOICE_RECEIPT_ID": "INV-2026-021",
+    "INVOICE_RECEIPT_DATE": "12/02/2026",
+    "SUBTOTAL": "1637.09",
+    "TAX": "163.71",
+    "TOTAL": "1800.80"
+  }
+}

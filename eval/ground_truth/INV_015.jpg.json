@@ -1,0 +1,14 @@
+{
+  "file": "INV_015.jpg",
+  "doc_type": "invoice",
+  "layout": "two_column_tax",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "White, Johnson and Bradford",
+    "INVOICE_RECEIPT_ID": "INV-2026-015",
+    "INVOICE_RECEIPT_DATE": "11/13/2026",
+    "SUBTOTAL": "1380.36",
+    "TAX": "138.04",
+    "TOTAL": "1518.40"
+  }
+}

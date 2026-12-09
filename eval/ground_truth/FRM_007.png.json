@@ -1,0 +1,14 @@
+{
+  "file": "FRM_007.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Michael Livingston",
+    "Applicant ID": "EMP-202607",
+    "Department": "AI Research",
+    "Request Date": "12/08/2026",
+    "Estimated Budget": "2611.40",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

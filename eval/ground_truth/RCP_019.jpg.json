@@ -1,0 +1,14 @@
+{
+  "file": "RCP_019.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": true,
+  "fields": {
+    "VENDOR_NAME": "Strickland-Baker Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9019",
+    "INVOICE_RECEIPT_DATE": "11/19/2026",
+    "SUBTOTAL": "69.21",
+    "TAX": "5.54",
+    "TOTAL": "74.75"
+  }
+}

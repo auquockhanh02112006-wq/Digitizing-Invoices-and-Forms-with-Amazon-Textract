@@ -1,0 +1,14 @@
+{
+  "file": "FRM_016.png",
+  "doc_type": "form",
+  "layout": "cloud_access_request",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Jaclyn Peters",
+    "Applicant ID": "EMP-202616",
+    "Department": "Security Audit",
+    "Request Date": "11/03/2026",
+    "Estimated Budget": "1134.11",
+    "Urgent Request": "SELECTED"
+  }
+}

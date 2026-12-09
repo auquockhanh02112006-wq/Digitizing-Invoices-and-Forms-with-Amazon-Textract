@@ -1,0 +1,14 @@
+{
+  "file": "INV_001.jpg",
+  "doc_type": "invoice",
+  "layout": "standard",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Howell, Fisher and Armstrong",
+    "INVOICE_RECEIPT_ID": "INV-2026-001",
+    "INVOICE_RECEIPT_DATE": "11/26/2026",
+    "SUBTOTAL": "1267.31",
+    "TAX": "126.73",
+    "TOTAL": "1394.04"
+  }
+}

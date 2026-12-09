@@ -1,0 +1,14 @@
+{
+  "file": "FRM_009.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": false,
+  "fields": {
+    "Full Name": "Christine Bell",
+    "Applicant ID": "EMP-202609",
+    "Department": "AI Research",
+    "Request Date": "11/10/2026",
+    "Estimated Budget": "726.13",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

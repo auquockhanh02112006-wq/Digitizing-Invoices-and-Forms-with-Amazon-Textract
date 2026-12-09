@@ -1,0 +1,14 @@
+{
+  "file": "FRM_021.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": true,
+  "fields": {
+    "Full Name": "Jason Lopez",
+    "Applicant ID": "EMP-202621",
+    "Department": "Cloud Engineering",
+    "Request Date": "11/29/2026",
+    "Estimated Budget": "1641.98",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}

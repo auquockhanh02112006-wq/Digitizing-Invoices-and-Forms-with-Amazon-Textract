@@ -1,0 +1,14 @@
+{
+  "file": "INV_008.jpg",
+  "doc_type": "invoice",
+  "layout": "boxed_banner",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Randolph, Miller and Leon",
+    "INVOICE_RECEIPT_ID": "INV-2026-008",
+    "INVOICE_RECEIPT_DATE": "11/03/2026",
+    "SUBTOTAL": "1771.31",
+    "TAX": "177.13",
+    "TOTAL": "1948.44"
+  }
+}

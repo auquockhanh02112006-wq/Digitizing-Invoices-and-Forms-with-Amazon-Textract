@@ -1,0 +1,14 @@
+{
+  "file": "RCP_014.jpg",
+  "doc_type": "receipt",
+  "layout": "bordered_retail",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Turner-Patel Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9014",
+    "INVOICE_RECEIPT_DATE": "12/08/2026",
+    "SUBTOTAL": "52.77",
+    "TAX": "4.22",
+    "TOTAL": "56.99"
+  }
+}

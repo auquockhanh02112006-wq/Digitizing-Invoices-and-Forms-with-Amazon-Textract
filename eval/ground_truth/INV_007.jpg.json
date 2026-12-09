@@ -1,0 +1,14 @@
+{
+  "file": "INV_007.jpg",
+  "doc_type": "invoice",
+  "layout": "standard",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Coffey Ltd",
+    "INVOICE_RECEIPT_ID": "INV-2026-007",
+    "INVOICE_RECEIPT_DATE": "11/25/2026",
+    "SUBTOTAL": "1280.40",
+    "TAX": "128.04",
+    "TOTAL": "1408.44"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "RCP_007.jpg",
+  "doc_type": "receipt",
+  "layout": "thermal_classic",
+  "heavy_noise": false,
+  "fields": {
+    "VENDOR_NAME": "Aguilar, Armstrong and Sosa Mart",
+    "INVOICE_RECEIPT_ID": "RCP-9007",
+    "INVOICE_RECEIPT_DATE": "11/27/2026",
+    "SUBTOTAL": "49.94",
+    "TAX": "4.00",
+    "TOTAL": "53.94"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "INV_020.jpg",
+  "doc_type": "invoice",
+  "layout": "boxed_banner",
+  "heavy_noise": true,
+  "fields": {
+    "VENDOR_NAME": "Martinez, Johnson and Mills",
+    "INVOICE_RECEIPT_ID": "INV-2026-020",
+    "INVOICE_RECEIPT_DATE": "12/06/2026",
+    "SUBTOTAL": "1976.42",
+    "TAX": "197.64",
+    "TOTAL": "2174.06"
+  }
+}

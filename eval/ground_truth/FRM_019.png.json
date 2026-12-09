@@ -1,0 +1,14 @@
+{
+  "file": "FRM_019.png",
+  "doc_type": "form",
+  "layout": "equipment_requisition",
+  "heavy_noise": true,
+  "fields": {
+    "Full Name": "Eric Bradley",
+    "Applicant ID": "EMP-202619",
+    "Department": "Cloud Engineering",
+    "Request Date": "11/28/2026",
+    "Estimated Budget": "2572.47",
+    "Urgent Request": "NOT_SELECTED"
+  }
+}
