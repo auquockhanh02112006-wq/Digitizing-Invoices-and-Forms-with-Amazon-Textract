@@ -207,11 +207,11 @@ bash infra/cleanup.sh --delete-kms
 
 | Hạng mục kiểm chứng | Kết quả thực đo | Minh chứng |
 | :--- | :--- | :--- |
-| **Bảo mật S3 KMS 4 lớp** | PASS 3/3 (chặn upload thiếu header & `AES256`; cho phép `aws:kms` + CMK, `BucketKey=True`) | [03-s3-security-test.jpg](docs/screenshots/03-s3-security-test.jpg) |
-| **Xử lý Batch 66 tài liệu** | 66/66 thành công (`39 PROCESSED`, `27 NEEDS_REVIEW` = `40.91%`, `0 FAILED`) | [05a-pipeline-processed.jpg](docs/screenshots/05a-pipeline-processed.jpg), [08-csv-exports.jpg](docs/screenshots/08-csv-exports.jpg) |
-| **Độ chính xác OCR (66 docs)** | **Macro Precision:** `0.9669` \| **Macro Recall:** `0.9646` \| **Macro F1:** **`0.9658`** | [per_field_metrics.csv](eval/results/per_field_metrics.csv), [09-eval-66-docs.jpg](docs/screenshots/09-eval-66-docs.jpg) |
-| **Quality Gate Error Catch Rate** | **`76.92%`** (`error_and_flagged=10`, `error_not_flagged=3`, `clean_and_flagged=17`, `clean_not_flagged=36`) | [06-sns-email-alert.jpg](docs/screenshots/06-sns-email-alert.jpg), [07a-cloudwatch-dashboard.jpg](docs/screenshots/07a-cloudwatch-dashboard.jpg) |
-| **Diễn tập DR (DynamoDB PITR)** | **SHA-256 Match: 100%** (`66:6d942346...`) \| **Actual RPO:** `296.64s` \| **Actual RTO:** `291s` | [dr-drill-report.md](docs/dr-drill-report.md), [10a-dr-drill-log.jpg](docs/screenshots/10a-dr-drill-log.jpg) |
+| **Bảo mật S3 KMS 4 lớp** | PASS 3/3 (chặn upload thiếu header & `AES256`; cho phép `aws:kms` + CMK, `BucketKey=True`) | [03-s3-security-test.png](docs/screenshots/03-s3-security-test.png) |
+| **Xử lý Batch 66 tài liệu** | 66/66 thành công (`39 PROCESSED`, `27 NEEDS_REVIEW` = `40.91%`, `0 FAILED`) | [05a-pipeline-processed.png](docs/screenshots/05a-pipeline-processed.png), [08-csv-exports.png](docs/screenshots/08-csv-exports.png) |
+| **Độ chính xác OCR (66 docs)** | **Macro Precision:** `0.9669` \| **Macro Recall:** `0.9646` \| **Macro F1:** **`0.9658`** | [per_field_metrics.csv](eval/results/per_field_metrics.csv), [09-eval-66-docs.png](docs/screenshots/09-eval-66-docs.png) |
+| **Quality Gate Error Catch Rate** | **`76.92%`** (`error_and_flagged=10`, `error_not_flagged=3`, `clean_and_flagged=17`, `clean_not_flagged=36`) | [06-sns-email-alert.png](docs/screenshots/06-sns-email-alert.png), [07a-cloudwatch-dashboard.png](docs/screenshots/07a-cloudwatch-dashboard.png) |
+| **Diễn tập DR (DynamoDB PITR)** | **SHA-256 Match: 100%** (`66:6d942346...`) \| **Actual RPO:** `296.64s` \| **Actual RTO:** `291s` | [dr-drill-report.md](docs/dr-drill-report.md), [10a-dr-drill-log.png](docs/screenshots/10a-dr-drill-log.png) |
 | **Dọn dẹp tài nguyên** | Đã dọn sạch S3, DynamoDB, Lambda, SNS, CloudWatch (`cleanup.sh`) | [11b-cleanup.png](docs/screenshots/11b-cleanup.png) |
 
 ---

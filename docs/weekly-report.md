@@ -10,120 +10,61 @@
 
 ---
 
-## 1. Công việc đã hoàn thành
+## 1. Mục tiêu Tuần 1
+
+- Phân tích yêu cầu đề tài và kiểm tra các giới hạn của môi trường AWS Academy Learner Lab.
+- Thiết kế kiến trúc tổng thể, cấu trúc bảng DynamoDB, phân vùng S3 và khởi tạo cấu trúc repository.
+- Chạy smoke test và dựng các thành phần hạ tầng nền trên `us-east-1`: KMS, S3, DynamoDB và SNS.
+
+---
+
+## 2. Công việc đã thực hiện
 
 | STT | Hạng mục công việc | Nội dung thực hiện | Thời lượng | Trạng thái |
 | :-: | :--- | :--- | :-: | :-: |
-| 1 | Smoke test & dựng hạ tầng nền | Chạy `00_smoke_test.sh`, `01_kms.sh`, `02_s3.sh`, `03_dynamodb.sh`, `04_sns.sh`: tạo 2 KMS CMK (`docdigitize-s3`, `docdigitize-ddb`) bật xoay khóa tự động, S3 bucket Policy 4 lớp, DynamoDB `Documents` (GSI, PITR, TTL) và xác nhận SNS email. | 2.0h | Hoàn thành |
-| 2 | Triển khai Lambda, CloudWatch & kiểm thử bảo mật | Chạy `05_lambda.sh`, `06_cloudwatch.sh` và `test_security.sh` xác minh chặn upload không mã hóa / `AES256`, chỉ cho phép `aws:kms` + CMK (`BucketKey=True`). | 2.0h | Hoàn thành |
-| 3 | Chạy batch 66 tài liệu, xuất CSV & đánh giá độ chính xác | Upload 66 mẫu tiếng Anh (22 invoice, 22 receipt, 22 form) bằng `upload_samples.sh`, gọi `docdigitize-export-csv` và chạy `eval/evaluate.py` tính Per-Field Precision/Recall/F1 và Error Catch Rate. | 2.0h | Hoàn thành |
-| 4 | Diễn tập khôi phục thảm họa DynamoDB PITR | Chạy `dr_drill.sh`: chụp SHA-256 baseline, giả lập xóa 66 bản ghi, khôi phục PITR sang `Documents-restored`, đối chiếu khớp 100% SHA-256, cutover 2 Lambda và đo RPO/RTO. | 1.5h | Hoàn thành |
-| 5 | Kiểm thử tự động & dọn dẹp tài nguyên | Chạy `pytest -v` (12/12 PASS), cập nhật tài liệu `dr-drill-report.md`, `worklog/` và dọn dẹp tài nguyên AWS bằng `cleanup.sh`. | 1.0h | Hoàn thành |
+| 1 | Phân tích ràng buộc & thiết kế kiến trúc | Kiểm tra giới hạn tài khoản Learner Lab (`Account ID: 550016903850`, `us-east-1`, chỉ dùng `LabRole`, không tạo được IAM User/Role mới). Chốt phương án dùng API đồng bộ của Textract (`AnalyzeExpense` cho hóa đơn/biên lai; `AnalyzeDocument` với `FORMS, TABLES` cho biểu mẫu) vì API bất đồng bộ đòi chỉnh Trust Policy mà `LabRole` không hỗ trợ. Do Textract chưa hỗ trợ tiếng Việt có dấu, thống nhất dùng bộ dữ liệu tiếng Anh giả lập (không chứa PII thật). Chốt schema bảng DynamoDB `Documents` với `doc_id = sha256(bucket/key)[:16]` và GSI `status-processed_at-index`. | 2.0h | Hoàn thành |
+| 2 | Thiết lập môi trường & smoke test AWS | Cấu hình biến môi trường, tags bắt buộc (`Project=DocDigitize-Textract`, `Owner=24110246`) trong `infra/00_env.sh` và `infra/.env.local`. Chạy `infra/00_smoke_test.sh` xác nhận `LabRole` truy cập được KMS, S3, DynamoDB và gọi thử Textract thành công (`67 blocks detected` trên mẫu `INV_001.jpg`). | 1.5h | Hoàn thành |
+| 3 | Dựng hạ tầng nền KMS, S3, DynamoDB, SNS | Chạy `01_kms.sh` tạo 2 khóa KMS CMK tách biệt (`alias/docdigitize-s3`, `alias/docdigitize-ddb`), bật xoay khóa tự động 365 ngày và áp Key Policy cho `root` + `LabRole` (có `kms:CreateGrant` cho DynamoDB). Chạy `02_s3.sh` tạo bucket `docdigitize-550016903850-7195` (Block Public Access, Default SSE-KMS, S3 Bucket Key, Lifecycle `incoming/` 30 ngày / `exports/` 14 ngày, Bucket Policy 4 lớp). Chạy `03_dynamodb.sh` tạo bảng `Documents` (On-demand, CMK, GSI, PITR, TTL `expires_at`). Chạy `04_sns.sh` tạo topic `textract-manual-review` và xác nhận email `24110246@student.hcmute.edu.vn`. | 3.5h | Hoàn thành |
+| 4 | Khởi tạo khung repo & dữ liệu mẫu | Tạo cấu trúc thư mục `infra/`, `lambda/`, `eval/`, `docs/` và sinh bộ mẫu tiếng Anh giả lập (invoice, receipt, form) kèm file Ground Truth JSON để chuẩn bị kiểm thử pipeline ở Tuần 2. | 1.5h | Hoàn thành |
 
-**Tổng thời lượng thực hiện:** 8.5 giờ.
-
----
-
-## 2. Kết quả thực nghiệm trên AWS (`550016903850` / `us-east-1`)
-
-### 2.1. Tóm tắt kết quả các hạng mục
-
-| Hạng mục | Kết quả thực đo |
-| :--- | :--- |
-| **Smoke Test (`00_smoke_test.sh`)** | PASS — STS, KMS, S3, DynamoDB, Textract (`67 blocks` trên `INV_001.jpg`). |
-| **Bảo mật S3 KMS 4 lớp (`test_security.sh`)** | PASS 3/3 — Không header: `AccessDenied`; `AES256`: `AccessDenied`; `aws:kms` + CMK: Thành công (`BucketKey=True`). |
-| **Xử lý 66 tài liệu** | 66/66 thành công (`39 PROCESSED`, `27 NEEDS_REVIEW` = `40.91%`, `0 FAILED`). |
-| **Xuất báo cáo S3 (`docdigitize-export-csv`)** | Xuất đủ 4 file (`documents.csv`, `fields.csv`, `line_items.csv`, `quality_summary.json`) tại `exports/2026-12-09T14-48-14Z/`. |
-| **Độ chính xác OCR (`eval/evaluate.py`)** | Macro Precision: `0.9669`; Macro Recall: `0.9646`; **Macro F1: `0.9658`**. |
-| **Hiệu quả Quality Gate** | **Error Catch Rate: `76.92%`** (`error_and_flagged=10`, `error_not_flagged=3`, `clean_and_flagged=17`, `clean_not_flagged=36`). |
-| **Diễn tập DR PITR (`dr_drill.sh`)** | Khớp **100% SHA-256** (`66:6d94234675d9a825f31adf1f3b4ae0c988859257dde7b3cff00b931b54698de6`). Restore API: `265s`. **Actual RPO: `296.64s`**. **Actual RTO: `291s`**. |
-| **Kiểm thử & Dọn dẹp** | `pytest -v`: **12/12 PASS**. Đã chạy `infra/cleanup.sh` (`=== Cleanup complete! ===`). |
-
-### 2.2. Bảng độ chính xác chi tiết theo từng trường (66 tài liệu)
-
-| Loại chứng từ | Trường (Field) | TP | FP | FN | Precision | Recall | F1 |
-| :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: |
-| form | Applicant ID | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| form | Department | 14 | 8 | 8 | 0.6364 | 0.6364 | 0.6364 |
-| form | Estimated Budget | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| form | Full Name | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| form | Request Date | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| form | Urgent Request | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| invoice | INVOICE_RECEIPT_DATE | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| invoice | INVOICE_RECEIPT_ID | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| invoice | SUBTOTAL | 21 | 1 | 1 | 0.9545 | 0.9545 | 0.9545 |
-| invoice | TAX | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| invoice | TOTAL | 21 | 1 | 1 | 0.9545 | 0.9545 | 0.9545 |
-| invoice | VENDOR_NAME | 19 | 2 | 3 | 0.9048 | 0.8636 | 0.8837 |
-| receipt | INVOICE_RECEIPT_DATE | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| receipt | INVOICE_RECEIPT_ID | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| receipt | SUBTOTAL | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| receipt | TAX | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| receipt | TOTAL | 22 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| receipt | VENDOR_NAME | 21 | 1 | 1 | 0.9545 | 0.9545 | 0.9545 |
-| **MACRO_AVG** | **ALL_FIELDS** | — | — | — | **0.9669** | **0.9646** | **0.9658** |
+**Tổng thời lượng thực hiện Tuần 1:** 8.5 giờ.
 
 ---
 
-## 3. Minh chứng thực thi trên AWS
+## 3. Khó khăn gặp phải & cách xử lý
 
-![Smoke test STS và Textract](screenshots/01-identity-and-tags.png)
-*Hình 1: Kết quả smoke test xác nhận Account 550016903850, Region us-east-1, KMS, S3, DynamoDB và Textract.*
+- **Lỗi đường dẫn trên Windows Git Bash:** Khi chạy AWS CLI với đường dẫn bắt đầu bằng `/` (ví dụ `/aws/lambda/...`), MSYS2 tự đổi sang đường dẫn ổ `C:/`. Đã khắc phục bằng cách thêm `export MSYS_NO_PATHCONV=1` trong `infra/00_env.sh`.
+- **Điều kiện S3 Bucket Policy bị lọt request thiếu header mã hóa:** Khi rà soát policy nhận thấy nếu chỉ dùng `StringNotEquals` thì request không gửi header `x-amz-server-side-encryption` vẫn có thể đi qua. Đã bổ sung thêm điều kiện `Null: true` trong `infra/bucket-policy.json` để chặn triệt để.
+- **Quyền KMS cho DynamoDB trên `LabRole`:** Khi tạo bảng DynamoDB mã hóa bằng CMK cần quyền tạo grant cho dịch vụ AWS. Đã bổ sung `kms:CreateGrant`, `kms:ListGrants`, `kms:RevokeGrant` kèm điều kiện `kms:GrantIsForAWSResource: true` trong `infra/key-policy.json`.
+
+---
+
+## 4. Minh chứng thực thi Tuần 1
+
+![Sơ đồ kiến trúc hệ thống](architecture.png)
+*Hình 1: Sơ đồ kiến trúc tổng thể hệ thống số hóa chứng từ trên AWS (Region us-east-1, Role LabRole).*
+
+![Smoke test AWS Academy Learner Lab](screenshots/01-identity-and-tags.png)
+*Hình 2: Kết quả chạy infra/00_smoke_test.sh xác nhận Account 550016903850, Region us-east-1, Tags và Textract (67 blocks).*
 
 ![Danh sách 2 khóa KMS CMK](screenshots/02a-kms-keys-list.png)
-*Hình 2: Hai khóa KMS CMK tách biệt (docdigitize-s3, docdigitize-ddb) trạng thái Enabled.*
+*Hình 3: Hai khóa KMS CMK tách biệt (docdigitize-s3 và docdigitize-ddb) trạng thái Enabled trên AWS KMS Console.*
 
-![KMS Key Rotation](screenshots/02b-kms-rotation.jpg)
-*Hình 3: Bật tự động xoay khóa KMS (Automatic key rotation = Enabled, chu kỳ 365 ngày).*
+![Bật tự động xoay khóa KMS](screenshots/02b-kms-rotation.png)
+*Hình 4: Cấu hình tự động xoay khóa hằng năm (Automatic key rotation = Enabled, chu kỳ 365 ngày).*
 
-![KMS Tags](screenshots/02c-kms-tags.jpg)
-*Hình 4: Tags bắt buộc (Owner=24110246, Project=DocDigitize-Textract) trên khóa KMS.*
-
-![Kiểm chứng bảo mật S3 KMS 4 lớp](screenshots/03-s3-security-test.jpg)
-*Hình 5: Kiểm chứng S3 Bucket Policy 4 lớp — chặn upload thiếu header và AES256, cho phép aws:kms + CMK (BucketKey=True).*
-
-![Cấu hình bảng DynamoDB](screenshots/04a-dynamodb-settings-kms.jpg)
-*Hình 6: Bảng DynamoDB Documents-restored — On-demand, PITR On, TTL On, mã hóa KMS CMK.*
-
-![DynamoDB GSI](screenshots/04c-dynamodb-gsi-indexes.jpg)
-*Hình 7: Global Secondary Index status-processed_at-index trạng thái Active.*
-
-![DynamoDB Live Item Count](screenshots/04d-dynamodb-live-count-66.jpg)
-*Hình 8: Xác nhận bảng Documents-restored có đủ 66 bản ghi (Scan status: Complete).*
-
-![Bản ghi PROCESSED](screenshots/05a-pipeline-processed.jpg)
-*Hình 9: Bản ghi PROCESSED (INV_013.jpg — avg_confidence=99.82%, min_confidence=98.72%).*
-
-![Bản ghi NEEDS_REVIEW](screenshots/05b-pipeline-needs-review.jpg)
-*Hình 10: Bản ghi NEEDS_REVIEW (FRM_012.png — avg_confidence=67.43%, min_confidence=30.59%).*
-
-![Email cảnh báo SNS](screenshots/06-sns-email-alert.jpg)
-*Hình 11: Email cảnh báo thật từ Amazon SNS gửi về 24110246@student.hcmute.edu.vn cho FRM_022.png.*
-
-![CloudWatch Dashboard](screenshots/07a-cloudwatch-dashboard.jpg)
-*Hình 12: CloudWatch Dashboard DocDigitize-Textract-Dashboard (Metric Math Manual Review Rate % vượt ngưỡng 35%).*
-
-![CloudWatch Alarms](screenshots/07b-cloudwatch-alarms.jpg)
-*Hình 13: Hai CloudWatch Alarms (HighManualReviewRate và FailedDocuments).*
-
-![S3 CSV Exports](screenshots/08-csv-exports.jpg)
-*Hình 14: 4 file báo cáo (documents.csv, fields.csv, line_items.csv, quality_summary.json) trong S3 exports/.*
-
-![Đánh giá 66 tài liệu](screenshots/09-eval-66-docs.jpg)
-*Hình 15: Kết quả eval/evaluate.py trên 66 tài liệu (Macro F1 = 0.9658, Error Catch Rate = 76.92%).*
-
-![Log DR Drill PITR](screenshots/10a-dr-drill-log.jpg)
-*Hình 16: Log diễn tập DR PITR — 100% SHA-256 Match, Actual RPO = 296.64s, Actual RTO = 291s.*
-
-![Ngân sách Learner Lab](screenshots/11a-learner-lab-budget.png)
-*Hình 17: Trạng thái ngân sách AWS Academy Learner Lab.*
-
-![Dọn dẹp tài nguyên](screenshots/11b-cleanup.png)
-*Hình 18: Kết quả chạy infra/cleanup.sh dọn sạch tài nguyên AWS.*
+![Tags trên khóa KMS](screenshots/02c-kms-tags.png)
+*Hình 5: Tags bắt buộc (Owner=24110246, Project=DocDigitize-Textract) gắn trên tài nguyên AWS.*
 
 ---
 
-## 4. Kế hoạch tiếp theo
+## 5. Kế hoạch Tuần 2
 
-- Chuẩn bị video demo (<= 10 phút) và nội dung trình bày bảo vệ.
-- Sau khi hoàn tất chấm bài, chạy `bash infra/cleanup.sh --delete-kms` để đặt lịch hủy 2 khóa KMS CMK.
+| STT | Hạng mục dự kiến (Tuần 2) | Nội dung thực hiện | Thời lượng dự kiến |
+| :-: | :--- | :--- | :-: |
+| 1 | Triển khai Lambda & S3 Trigger | Đóng gói và deploy 2 hàm Lambda (`docdigitize-process-document`, `docdigitize-export-csv`), cấu hình S3 trigger chỉ nhận prefix `incoming/` và đặt thời hạn CloudWatch Logs 14 ngày. | 2.0h |
+| 2 | Kiểm chứng S3 Bucket Policy 4 lớp | Chạy kịch bản kiểm thử 3 trường hợp upload lên S3 (thiếu header mã hóa -> `AccessDenied`, `AES256` -> `AccessDenied`, `aws:kms` + CMK -> thành công và kiểm tra `head-object`). | 2.0h |
+| 3 | Kiểm thử luồng `AnalyzeExpense` & `AnalyzeDocument` | Upload thử các mẫu hóa đơn, biên lai, biểu mẫu (có bảng và ô tích checkbox), đối chiếu dữ liệu lưu trong DynamoDB `Documents`. | 2.5h |
+| 4 | Kiểm thử Quality Gate & cảnh báo SNS | Kiểm tra logic gắn cờ `NEEDS_REVIEW` trên các bản scan mờ/thiếu trường và xác nhận email cảnh báo thực tế từ SNS. | 2.0h |
+
+**Tổng thời lượng dự kiến Tuần 2:** 8.5 giờ.
