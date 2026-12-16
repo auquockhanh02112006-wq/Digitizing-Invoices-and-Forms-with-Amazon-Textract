@@ -73,19 +73,19 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 ├── samples/                             # 66 ảnh chứng từ mẫu (invoice/, receipt/, form/)
 ├── tests/                               # Unit tests tự động (pytest — 12/12 PASS)
 └── docs/
-    ├── Baocao_Tuan1.pdf                 # Báo cáo Tuần 1 (đồng bộ 6 hình: 1 sơ đồ + 5 ảnh AWS chuẩn)
+    ├── Baocao_Tuan1.pdf                 # Báo cáo Tuần 1
     ├── weekly-report.md                 # Nguồn Markdown cho Báo cáo Tuần 1
-    ├── Baocao_Tuan2.pdf                 # Báo cáo Tuần 2 (commit hash, link trực tiếp, 9 ảnh AWS chuẩn)
+    ├── Baocao_Tuan2.pdf                 # Báo cáo Tuần 2
     ├── Baocao_Tuan2.md                  # Nguồn Markdown cho Báo cáo Tuần 2
-    ├── week2-outputs/                   # Output thực tế Tuần 2 (documents/fields/line_items.csv, summary JSON, logs)
-    ├── architecture.png                 # Sơ đồ kiến trúc độ phân giải cao
+    ├── week2-outputs/                   # Kết quả xuất ra của Tuần 2 (documents/fields/line_items.csv, summary JSON, logs)
+    ├── architecture.png                 # Sơ đồ kiến trúc hệ thống
     ├── render_architecture.py           # Script xuất sơ đồ kiến trúc
     ├── retention-deletion.md            # Chính sách Retention, Right-to-Delete & Crypto-shredding
     ├── worklog/                         # Nhật ký công việc tuần 1–4
     └── screenshots/
-        ├── README.md                    # Checklist đối chiếu 1-1 theo từng tuần
-        ├── week1/                       # 5 ảnh AWS chuẩn Tuần 1 (đủ Account ID, Region, Thời gian)
-        └── week2/                       # 9 ảnh AWS chuẩn Tuần 2 (đủ Account ID, Region, Thời gian)
+        ├── README.md                    # Danh mục ảnh minh chứng theo từng tuần
+        ├── week1/                       # Ảnh minh chứng Tuần 1 (5 ảnh AWS)
+        └── week2/                       # Ảnh minh chứng Tuần 2 (9 ảnh AWS)
 ```
 
 ---
