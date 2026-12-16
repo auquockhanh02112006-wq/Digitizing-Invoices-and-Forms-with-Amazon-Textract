@@ -1,0 +1,7 @@
+doc_id,doc_type,s3_key,status,avg_confidence,min_confidence,needs_review,review_reasons,processed_at
+dc7ecf367ec0ed97,form,incoming/form/FRM_001.png,NEEDS_REVIEW,68.3,38.79,True,"Average confidence 68.30% < 90.0%; Fields below 82.0%: Urgent Request, Table[1].R1C1, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2, Table[1].R8C1, Table[1].R8C2, Table[1].R9C1, Table[1].R9C2, Table[1].R10C1, Table[1].R10C2",2026-12-16T02:44:21.933181+00:00
+cc7cbe280f1eba75,form,incoming/form/FRM_022.png,NEEDS_REVIEW,91.68,74.95,True,Fields below 82.0%: Urgent Request,2026-12-16T02:44:25.213857+00:00
+1f3b3422eb1874d7,invoice,incoming/invoice/INV_001.jpg,PROCESSED,99.98,99.83,False,,2026-12-16T02:44:11.389478+00:00
+b419ee8d47024dca,invoice,incoming/invoice/INV_021.jpg,NEEDS_REVIEW,94.44,52.29,True,"Fields below 82.0%: LineItem[3].QUANTITY, LineItem[3].EXPENSE_ROW, LineItem[4].EXPENSE_ROW; Arithmetic mismatch: SUBTOTAL (1637.00) + TAX (163.71) != TOTAL (1800.00)",2026-12-16T02:44:13.947460+00:00
+e356ee8412a26ca3,receipt,incoming/receipt/RCP_001.jpg,PROCESSED,99.95,99.74,False,,2026-12-16T02:44:16.991297+00:00
+90ef071fcc83724e,receipt,incoming/receipt/RCP_021.jpg,NEEDS_REVIEW,96.24,62.78,True,"Fields below 82.0%: LineItem[2].PRICE, LineItem[2].EXPENSE_ROW",2026-12-16T02:44:19.429939+00:00

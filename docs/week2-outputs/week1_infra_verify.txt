@@ -1,0 +1,62 @@
+=== Week 1 Foundation Infrastructure Verification ===
+UTC Time : 2026-12-16T02:42:50Z
+Region   : us-east-1
+Project  : DocDigitize-Textract | Owner: 24110246
+----------------------------------------------------------------------------------------------------------
+|                                            GetCallerIdentity                                           |
++---------+----------------------------------------------------------------------------------------------+
+|  Account|  550016903850                                                                                |
+|  Arn    |  arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn   |
+|  UserId |  AROAYAD4P5KVLMHHYWOHL:user5779302=24110246@student.hcmute.edu.vn                            |
++---------+----------------------------------------------------------------------------------------------+
+
+[1/4] KMS Customer-Managed Keys (Blast-Radius Isolation & Rotation):
+  alias/docdigitize-s3 -> KeyId=d273d5e8-fac9-4761-8bb5-60435d4faaa7 | State=Enabled | AutoRotation=True | Tags: Owner	24110246
+ Project	DocDigitize-Textract
+ 
+  alias/docdigitize-ddb -> KeyId=6099188f-33d5-4912-bf31-9cb2ea7ddc83 | State=Enabled | AutoRotation=True | Tags: Owner	24110246
+ Project	DocDigitize-Textract
+ 
+
+[2/4] S3 Bucket (docdigitize-550016903850-7195) Security & Lifecycle:
+  PublicAccessBlock : {
+"BlockPublicAcls":true,
+"IgnorePublicAcls":true,
+"BlockPublicPolicy":true,
+"RestrictPublicBuckets":true
+}
+  DefaultEncryption : {
+"SSE":"aws:kms",
+"BucketKey":true
+}
+  BucketPolicy Sids : DenyNonTLSRequests, DenyMissingEncryptionHeader, DenyNonKMSEncryptionAlgorithm, DenyWrongKMSKeyId
+  Lifecycle Rules   : expire-incoming-raw	30
+;expire-csv-exports	14
+;
+
+[3/4] DynamoDB Table (Documents) Encryption, GSI, PITR & TTL:
+--------------------------------------------------------------------------------------------
+|                                       DescribeTable                                      |
++---------+--------------------------------------------------------------------------------+
+|  Billing|  PAY_PER_REQUEST                                                               |
+|  GSI    |  status-processed_at-index                                                     |
+|  KMSKey |  arn:aws:kms:us-east-1:550016903850:key/6099188f-33d5-4912-bf31-9cb2ea7ddc83   |
+|  Name   |  Documents                                                                     |
+|  SSE    |  KMS                                                                           |
+|  Status |  ACTIVE                                                                        |
++---------+--------------------------------------------------------------------------------+
+  PITR=ENABLED | TTL={
+"Status":"ENABLED",
+"Attr":"expires_at"
+}
+
+[4/4] SNS Topic (textract-manual-review) & Subscription:
+  TopicArn : arn:aws:sns:us-east-1:550016903850:textract-manual-review
+----------------------------------------------------------------------------------------------------------------
+|                                           ListSubscriptionsByTopic                                           |
++----------+---------------------------------------------------------------------------------------------------+
+|  Endpoint|  24110246@student.hcmute.edu.vn                                                                   |
+|  Protocol|  email                                                                                            |
+|  SubArn  |  arn:aws:sns:us-east-1:550016903850:textract-manual-review:cc799057-4341-4f50-b6b2-106d0c61d0ab   |
++----------+---------------------------------------------------------------------------------------------------+
+=== Week 1 Foundation Verified Successfully ===

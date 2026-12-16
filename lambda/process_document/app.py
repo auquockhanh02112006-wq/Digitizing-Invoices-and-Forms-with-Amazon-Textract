@@ -7,7 +7,8 @@ import os
 import time
 import urllib.parse
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+import re
 
 import boto3
 from botocore.config import Config
@@ -51,13 +52,43 @@ def compute_doc_id(bucket: str, key: str) -> str:
     return hashlib.sha256(f"{bucket}/{key}".encode("utf-8")).hexdigest()[:16]
 
 
-def evaluate_quality_gate(doc_type: str, raw_fields: dict, all_confs: list[float]):
-    """3-Tier Quality Gate: required fields, average confidence, and per-field confidence."""
+def parse_money_decimal(raw_val: str) -> Decimal | None:
+    cleaned = re.sub(r"[^0-9.\-]", "", str(raw_val or "").strip())
+    if not cleaned or cleaned in ("-", ".", "-."):
+        return None
+    try:
+        return Decimal(cleaned)
+    except InvalidOperation:
+        return None
+
+
+def check_expense_arithmetic(raw_fields: dict) -> str | None:
+    by_norm = {norm_key(k): v.get("value", "") for k, v in raw_fields.items()}
+    sub = parse_money_decimal(by_norm.get("subtotal", ""))
+    tax = parse_money_decimal(by_norm.get("tax", ""))
+    tot = parse_money_decimal(by_norm.get("total", ""))
+    if sub is not None and tax is not None and tot is not None:
+        if abs((sub + tax) - tot) > Decimal("0.02"):
+            return f"Arithmetic mismatch: SUBTOTAL ({sub}) + TAX ({tax}) != TOTAL ({tot})"
+    return None
+
+
+def evaluate_quality_gate(
+    doc_type: str,
+    raw_fields: dict,
+    all_confs: list[float],
+    detail_confs: dict[str, float] | None = None,
+):
+    """3-Tier Quality Gate: required fields, average confidence, per-field/line-item confidence & arithmetic."""
     avg_conf = sum(all_confs) / len(all_confs) if all_confs else 0.0
     min_conf = min(all_confs) if all_confs else 0.0
     low_fields = [
         name for name, meta in raw_fields.items() if meta["confidence"] < FIELD_THRESHOLD
     ]
+    if detail_confs:
+        for dname, dconf in detail_confs.items():
+            if dconf < FIELD_THRESHOLD and dname not in low_fields:
+                low_fields.append(dname)
 
     present_norm_keys = {
         norm_key(k) for k, v in raw_fields.items() if str(v.get("value", "")).strip()
@@ -75,6 +106,10 @@ def evaluate_quality_gate(doc_type: str, raw_fields: dict, all_confs: list[float
         reasons.append(f"Average confidence {avg_conf:.2f}% < {AVG_THRESHOLD:.1f}%")
     if low_fields:
         reasons.append(f"Fields below {FIELD_THRESHOLD:.1f}%: {', '.join(low_fields)}")
+    if doc_type in ("invoice", "receipt"):
+        arith_err = check_expense_arithmetic(raw_fields)
+        if arith_err:
+            reasons.append(arith_err)
 
     needs_review = bool(reasons)
     return avg_conf, min_conf, low_fields, missing_req, reasons, needs_review
@@ -103,15 +138,16 @@ def process_single_document(bucket: str, key: str):
     try:
         if doc_type in ("invoice", "receipt"):
             api = "AnalyzeExpense"
-            raw_fields, items, all_confs = parse_expense(
-                textract.analyze_expense(Document=s3_doc)
-            )
+            exp_resp = textract.analyze_expense(Document=s3_doc)
+            raw_fields, items, all_confs = parse_expense(exp_resp)
+            detail_confs = collect_expense_detail_confs(exp_resp)
         else:
             api = "AnalyzeDocument"
-            resp = textract.analyze_document(
+            doc_resp = textract.analyze_document(
                 Document=s3_doc, FeatureTypes=["FORMS", "TABLES"]
             )
-            raw_fields, items, all_confs = parse_forms(resp)
+            raw_fields, items, all_confs = parse_forms(doc_resp)
+            detail_confs = collect_form_table_confs(doc_resp)
     except Exception as exc:
         logger.exception("Textract processing failed for s3://%s/%s", bucket, key)
         table.put_item(
@@ -130,7 +166,7 @@ def process_single_document(bucket: str, key: str):
         raise
 
     avg_conf, min_conf, low_fields, missing_req, reasons, needs_review = (
-        evaluate_quality_gate(doc_type, raw_fields, all_confs)
+        evaluate_quality_gate(doc_type, raw_fields, all_confs, detail_confs)
     )
 
     ddb_fields = {
@@ -263,6 +299,25 @@ def parse_expense(resp: dict):
     return fields, items, confs
 
 
+def collect_expense_detail_confs(resp: dict) -> dict[str, float]:
+    detail_confs: dict[str, float] = {}
+    row_idx = 0
+    for doc in resp.get("ExpenseDocuments", []):
+        for group in doc.get("LineItemGroups", []):
+            for li in group.get("LineItems", []):
+                row_idx += 1
+                for exp_field in li.get("LineItemExpenseFields", []):
+                    ename = exp_field.get("Type", {}).get("Text")
+                    eval_det = exp_field.get("ValueDetection", {})
+                    etext = (eval_det.get("Text") or "").strip()
+                    if ename and ename != "OTHER" and etext:
+                        key = f"LineItem[{row_idx}].{ename}"
+                        conf = float(eval_det.get("Confidence", 0.0))
+                        if key not in detail_confs or conf < detail_confs[key]:
+                            detail_confs[key] = conf
+    return detail_confs
+
+
 def extract_block_text_and_conf(block: dict, blocks_by_id: dict):
     tokens, child_confs = [], []
     for rel in block.get("Relationships", []):
@@ -334,3 +389,23 @@ def parse_forms(resp: dict):
 
     items = [{"table_index": idx, "rows": tbl} for idx, tbl in enumerate(tables)]
     return fields, items, confs
+
+
+def collect_form_table_confs(resp: dict) -> dict[str, float]:
+    blocks = {b["Id"]: b for b in resp.get("Blocks", [])}
+    detail_confs: dict[str, float] = {}
+    tbl_idx = 0
+    for b in blocks.values():
+        if b.get("BlockType") == "TABLE":
+            tbl_idx += 1
+            for rel in b.get("Relationships", []):
+                if rel.get("Type") == "CHILD":
+                    for cid in rel.get("Ids", []):
+                        cell = blocks.get(cid)
+                        if cell and cell.get("BlockType") == "CELL":
+                            r = cell.get("RowIndex", 0)
+                            c = cell.get("ColumnIndex", 0)
+                            detail_confs[f"Table[{tbl_idx}].R{r}C{c}"] = float(
+                                cell.get("Confidence", 0.0)
+                            )
+    return detail_confs

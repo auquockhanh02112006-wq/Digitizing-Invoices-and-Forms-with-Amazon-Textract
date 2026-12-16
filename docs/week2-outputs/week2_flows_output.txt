@@ -1,0 +1,78 @@
+=== Week 2 Pipeline & 3-Flow Quality Gate Verification ===
+UTC Time : 2026-12-16T02:43:42Z
+Region   : us-east-1
+Bucket   : docdigitize-550016903850-7195 | Table: Documents
+----------------------------------------------------------------------------------------------------------
+|                                            GetCallerIdentity                                           |
++---------+----------------------------------------------------------------------------------------------+
+|  Account|  550016903850                                                                                |
+|  Arn    |  arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn   |
+|  UserId |  AROAYAD4P5KVLMHHYWOHL:user5779302=24110246@student.hcmute.edu.vn                            |
++---------+----------------------------------------------------------------------------------------------+
+
+[1/5] Verifying 2 Lambda functions, S3 incoming/ trigger & 14-day Log Retention:
+---------------------------------------------------------------------
+|                           ListFunctions                           |
++--------+--------------------------------+-------------+-----------+
+| Memory |             Name               |   Runtime   |  Timeout  |
++--------+--------------------------------+-------------+-----------+
+|  256   |  docdigitize-process-document  |  python3.12 |  60       |
+|  256   |  docdigitize-export-csv        |  python3.12 |  60       |
++--------+--------------------------------+-------------+-----------+
+-------------------------------------------------------------------
+|               GetBucketNotificationConfiguration                |
++---------------------+------------------------------+------------+
+|       Events        |             Id               |  Prefix    |
++---------------------+------------------------------+------------+
+|  s3:ObjectCreated:* |  DocDigitizeIncomingTrigger  |  incoming/ |
++---------------------+------------------------------+------------+
+---------------------------------------------------------------
+|                      DescribeLogGroups                      |
++-------------------------------------------+-----------------+
+|                 LogGroup                  |  RetentionDays  |
++-------------------------------------------+-----------------+
+|  /aws/lambda/docdigitize-export-csv       |  14             |
+|  /aws/lambda/docdigitize-process-document |  14             |
++-------------------------------------------+-----------------+
+
+[2/5] Resetting DynamoDB table Documents for clean 6-document Week 2 test batch...
+  Cleared 0 existing item(s) from Documents.
+
+[3/5] Uploading 6 representative documents across 3 flows (1 clean + 1 degraded per flow) with SSE-KMS...
+  Uploaded samples/invoice/INV_001.jpg -> s3://docdigitize-550016903850-7195/incoming/invoice/INV_001.jpg
+  Uploaded samples/invoice/INV_021.jpg -> s3://docdigitize-550016903850-7195/incoming/invoice/INV_021.jpg
+  Uploaded samples/receipt/RCP_001.jpg -> s3://docdigitize-550016903850-7195/incoming/receipt/RCP_001.jpg
+  Uploaded samples/receipt/RCP_021.jpg -> s3://docdigitize-550016903850-7195/incoming/receipt/RCP_021.jpg
+  Uploaded samples/form/FRM_001.png -> s3://docdigitize-550016903850-7195/incoming/form/FRM_001.png
+  Uploaded samples/form/FRM_022.png -> s3://docdigitize-550016903850-7195/incoming/form/FRM_022.png
+
+[4/5] Waiting for S3 -> Lambda (docdigitize-process-document) to process all 6 documents...
+
+DOC_TYPE  | FILE         | API             | STATUS       |   AVG% |   MIN% | REVIEW REASONS
+--------------------------------------------------------------------------------------------------------------
+form      | FRM_001.png  | AnalyzeDocument | NEEDS_REVIEW |   68.3 |  38.79 | Average confidence 68.30% < 90.0%; Fields below 82.0%: Urgent Request, Table[1].R1C1, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2, Table[1].R8C1, Table[1].R8C2, Table[1].R9C1, Table[1].R9C2, Table[1].R10C1, Table[1].R10C2
+form      | FRM_022.png  | AnalyzeDocument | NEEDS_REVIEW |  91.68 |  74.95 | Fields below 82.0%: Urgent Request
+invoice   | INV_001.jpg  | AnalyzeExpense  | PROCESSED    |  99.98 |  99.83 | -
+invoice   | INV_021.jpg  | AnalyzeExpense  | NEEDS_REVIEW |  94.44 |  52.29 | Fields below 82.0%: LineItem[3].QUANTITY, LineItem[3].EXPENSE_ROW, LineItem[4].EXPENSE_ROW; Arithmetic mismatch: SUBTOTAL (1637.00) + TAX (163.71) != TOTAL (1800.00)
+receipt   | RCP_001.jpg  | AnalyzeExpense  | PROCESSED    |  99.95 |  99.74 | -
+receipt   | RCP_021.jpg  | AnalyzeExpense  | NEEDS_REVIEW |  96.24 |  62.78 | Fields below 82.0%: LineItem[2].PRICE, LineItem[2].EXPENSE_ROW
+
+[5/5] Invoking docdigitize-export-csv & downloading exported CSV/JSON outputs to docs/week2-outputs/...
+{"export_prefix": "exports/2026-12-16T02-44-30Z", "generated_at": "2026-12-16T02-44-30Z", "total_documents": 6, "manual_review_count": 4, "manual_review_proportion_pct": 66.67, "by_doc_type": {"form": {"total": 2, "needs_review": 2, "proportion_pct": 100.0}, "invoice": {"total": 2, "needs_review": 1, "proportion_pct": 50.0}, "receipt": {"total": 2, "needs_review": 1, "proportion_pct": 50.0}}}
+------------------------------------------------------------------------------------------------
+|                                          HeadObject                                          |
++-------------+--------------------------------------------------------------------------------+
+|  BucketKey  |  True                                                                          |
+|  ExportedKey|  documents.csv                                                                 |
+|  KMSKey     |  arn:aws:kms:us-east-1:550016903850:key/d273d5e8-fac9-4761-8bb5-60435d4faaa7   |
+|  SSE        |  aws:kms                                                                       |
++-------------+--------------------------------------------------------------------------------+
+Saved Week 2 exported files to docs/week2-outputs/:
+total 25K
+-rw-r--r-- 1 Khanh 197121 1.4K Dec 16 09:44 documents.csv
+-rw-r--r-- 1 Khanh 197121 2.7K Dec 16 09:44 fields.csv
+-rw-r--r-- 1 Khanh 197121 3.2K Dec 16 09:44 line_items.csv
+-rw-r--r-- 1 Khanh 197121  446 Dec 16 09:44 quality_summary.json
+-rw-r--r-- 1 Khanh 197121 4.4K Dec 16 09:40 security_test_output.txt
+-rw-r--r-- 1 Khanh 197121 3.8K Dec 16 09:43 week1_infra_verify.txt
+=== Week 2 Verification Complete! Check inbox 24110246@student.hcmute.edu.vn for SNS Manual Review emails ===

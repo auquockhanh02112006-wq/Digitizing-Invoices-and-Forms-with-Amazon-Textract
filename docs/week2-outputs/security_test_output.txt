@@ -1,0 +1,42 @@
+=== S3 4-Layer Bucket Policy Security Verification ===
+UTC Time   : 2026-12-16T02:40:14Z
+Region     : us-east-1
+Bucket     : docdigitize-550016903850-7195
+S3 CMK ARN : arn:aws:kms:us-east-1:550016903850:key/d273d5e8-fac9-4761-8bb5-60435d4faaa7
+DDB CMK ARN: arn:aws:kms:us-east-1:550016903850:key/6099188f-33d5-4912-bf31-9cb2ea7ddc83
+----------------------------------------------------------------------------------------------------------
+|                                            GetCallerIdentity                                           |
++---------+----------------------------------------------------------------------------------------------+
+|  Account|  550016903850                                                                                |
+|  Arn    |  arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn   |
+|  UserId |  AROAYAD4P5KVLMHHYWOHL:user5779302=24110246@student.hcmute.edu.vn                            |
++---------+----------------------------------------------------------------------------------------------+
+
+[Layer 1 - DenyNonTLSRequests] Request over plain HTTP (ListObjectsV2) -> Expected: AccessDenied
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn is not authorized to perform: s3:ListBucket on resource: "arn:aws:s3:::docdigitize-550016903850-7195" with an explicit deny in a resource-based policy
+PASS: Non-TLS HTTP request was DENIED as expected.
+
+[Layer 2 - DenyMissingEncryptionHeader] Upload WITHOUT SSE header -> Expected: AccessDenied
+upload failed: samples\invoice\INV_001.jpg to s3://docdigitize-550016903850-7195/security-check/INV_001.jpg An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::docdigitize-550016903850-7195/security-check/INV_001.jpg" with an explicit deny in a resource-based policy
+PASS: Upload without SSE header was DENIED as expected.
+
+[Layer 3 - DenyNonKMSEncryptionAlgorithm] Upload with SSE-S3 (AES256) -> Expected: AccessDenied
+upload failed: samples\invoice\INV_001.jpg to s3://docdigitize-550016903850-7195/security-check/INV_001.jpg An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::docdigitize-550016903850-7195/security-check/INV_001.jpg" with an explicit deny in a resource-based policy
+PASS: AES256 upload was DENIED as expected.
+
+[Layer 4 - DenyWrongKMSKeyId] Upload with wrong CMK (docdigitize-ddb instead of docdigitize-s3) -> Expected: AccessDenied
+upload failed: samples\invoice\INV_001.jpg to s3://docdigitize-550016903850-7195/security-check/INV_001.jpg An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn is not authorized to perform: s3:PutObject on resource: "arn:aws:s3:::docdigitize-550016903850-7195/security-check/INV_001.jpg" with an explicit deny in a resource-based policy
+PASS: Upload with wrong KMS CMK was DENIED as expected.
+
+[Control - Valid Upload] Upload over HTTPS with SSE-KMS + S3 CMK -> Expected: SUCCESS + BucketKey=True
+Completed 64.3 KiB/64.3 KiB (26.9 KiB/s) with 1 file(s) remaining
+upload: samples\invoice\INV_001.jpg to s3://docdigitize-550016903850-7195/security-check/INV_001.jpg
+----------------------------------------------------------------------------------------------
+|                                         HeadObject                                         |
++-----------+--------------------------------------------------------------------------------+
+|  BucketKey|  True                                                                          |
+|  KMSKey   |  arn:aws:kms:us-east-1:550016903850:key/d273d5e8-fac9-4761-8bb5-60435d4faaa7   |
+|  SSE      |  aws:kms                                                                       |
++-----------+--------------------------------------------------------------------------------+
+PASS: All 4 Deny layers + 1 valid SSE-KMS control check succeeded!

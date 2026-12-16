@@ -146,6 +146,29 @@ def test_quality_gate_3_tiers():
     assert needs_review is True
     assert "TOTAL" in low
 
+    # Tier 3 detail check: receipt summary fields all >= 95% (avg >= 90%), but one LineItem < 82%
+    _, min_c, low_li, _, reasons_li, needs_review_li = mod.evaluate_quality_gate(
+        "receipt",
+        clean_fields,
+        [98.0, 97.0, 96.0, 95.0, 62.78],
+        detail_confs={"LineItem[1].ITEM": 95.0, "LineItem[1].PRICE": 62.78},
+    )
+    assert needs_review_li is True
+    assert min_c == 62.78
+    assert "LineItem[1].PRICE" in low_li
+    assert any("LineItem[1].PRICE" in r for r in reasons_li)
+
+    # Arithmetic check: SUBTOTAL (80.00) + TAX (8.00) != TOTAL (98.00) despite 99% confidence
+    arith_fields = dict(clean_fields)
+    arith_fields["SUBTOTAL"] = {"value": "$80.00", "confidence": 99.0}
+    arith_fields["TAX"] = {"value": "$8.00", "confidence": 99.0}
+    arith_fields["TOTAL"] = {"value": "$98.00", "confidence": 99.0}
+    _, _, _, _, reasons_ar, needs_review_ar = mod.evaluate_quality_gate(
+        "invoice", arith_fields, [99.0, 99.0, 99.0, 99.0, 99.0, 99.0]
+    )
+    assert needs_review_ar is True
+    assert any("Arithmetic mismatch" in r for r in reasons_ar)
+
 
 def test_handler_skips_exports_and_writes_decimal_only_and_alerts_on_review():
     mod = load_process_module()

@@ -1,0 +1,48 @@
+doc_id,doc_type,field_name,extracted_value,confidence
+dc7ecf367ec0ed97,form,Applicant ID,EMP-202601,95.24
+dc7ecf367ec0ed97,form,Artifact,,99.64
+dc7ecf367ec0ed97,form,Department,Cloud Engineering,95.43
+dc7ecf367ec0ed97,form,Estimated Budget,$2550.75,95.51
+dc7ecf367ec0ed97,form,Full Name,Patrick Douglas,94.93
+dc7ecf367ec0ed97,form,Request Date,10/31/2026,95.43
+dc7ecf367ec0ed97,form,Requested Resources Schedule,,97.61
+dc7ecf367ec0ed97,form,Urgent Request,NOT_SELECTED,66.11
+cc7cbe280f1eba75,form,Applicant ID,EMP-202622,95.65
+cc7cbe280f1eba75,form,Department,Cloud Engineering,95.52
+cc7cbe280f1eba75,form,Estimated Budget,$1230.39,95.65
+cc7cbe280f1eba75,form,Full Name,Crystal Harding,95.3
+cc7cbe280f1eba75,form,Request Date,11/16/2026,95.73
+cc7cbe280f1eba75,form,Requested Resources Schedule,,87.38
+cc7cbe280f1eba75,form,Urgent Request,SELECTED,74.95
+1f3b3422eb1874d7,invoice,AMOUNT_DUE,$1394.04,100
+1f3b3422eb1874d7,invoice,INVOICE_RECEIPT_DATE,11/26/2026,100
+1f3b3422eb1874d7,invoice,INVOICE_RECEIPT_ID,INV-2026-001,99.99
+1f3b3422eb1874d7,invoice,NAME,"Howell, Fisher and Armstrong",99.99
+1f3b3422eb1874d7,invoice,RECEIVER_NAME,Laurie Allen (Synthetic Corp),99.97
+1f3b3422eb1874d7,invoice,SUBTOTAL,$1267.31,100
+1f3b3422eb1874d7,invoice,TAX,$126.73,99.98
+1f3b3422eb1874d7,invoice,TOTAL,$1394.04,100
+1f3b3422eb1874d7,invoice,VENDOR_NAME,"Howell, Fisher and Armstrong",99.99
+b419ee8d47024dca,invoice,AMOUNT_DUE,$1800.00,99.99
+b419ee8d47024dca,invoice,INVOICE_RECEIPT_DATE,12/02/2026,99.98
+b419ee8d47024dca,invoice,INVOICE_RECEIPT_ID,INV-2026-021,99.71
+b419ee8d47024dca,invoice,NAME,"Johnson, Love and Weaver",98.06
+b419ee8d47024dca,invoice,RECEIVER_NAME,Joshua Butler (Sandbox LLC),93.21
+b419ee8d47024dca,invoice,SUBTOTAL,$1637.00,99.89
+b419ee8d47024dca,invoice,TAX,$163.71,99.95
+b419ee8d47024dca,invoice,TOTAL,$1800.00,99.99
+b419ee8d47024dca,invoice,VENDOR_NAME,"Johnson, Love and Weaver",98.06
+e356ee8412a26ca3,receipt,INVOICE_RECEIPT_DATE,11/26/2026,99.99
+e356ee8412a26ca3,receipt,INVOICE_RECEIPT_ID,RCP-9001,99.74
+e356ee8412a26ca3,receipt,NAME,Ho Group Mart,99.9
+e356ee8412a26ca3,receipt,SUBTOTAL,$80.22,100
+e356ee8412a26ca3,receipt,TAX,$6.42,99.99
+e356ee8412a26ca3,receipt,TOTAL,$86.64,99.99
+e356ee8412a26ca3,receipt,VENDOR_NAME,Ho Group Mart,99.9
+90ef071fcc83724e,receipt,INVOICE_RECEIPT_DATE,11/25/2026,99.99
+90ef071fcc83724e,receipt,INVOICE_RECEIPT_ID,RCP-9021,98.22
+90ef071fcc83724e,receipt,NAME,Drake and Sons Mart,99.9
+90ef071fcc83724e,receipt,SUBTOTAL,$48.07,99.96
+90ef071fcc83724e,receipt,TAX,$3.85,99.99
+90ef071fcc83724e,receipt,TOTAL,$51.92,100
+90ef071fcc83724e,receipt,VENDOR_NAME,Drake and Sons Mart,99.9

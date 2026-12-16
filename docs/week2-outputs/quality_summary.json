@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-16T02-44-30Z",
+  "total_documents": 6,
+  "manual_review_count": 4,
+  "manual_review_proportion_pct": 66.67,
+  "by_doc_type": {
+    "form": {
+      "total": 2,
+      "needs_review": 2,
+      "proportion_pct": 100.0
+    },
+    "invoice": {
+      "total": 2,
+      "needs_review": 1,
+      "proportion_pct": 50.0
+    },
+    "receipt": {
+      "total": 2,
+      "needs_review": 1,
+      "proportion_pct": 50.0
+    }
+  }
+}
