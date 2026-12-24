@@ -1,0 +1,16 @@
+{
+  "total_documents_evaluated": 66,
+  "macro_avg": {
+    "precision": 0.9669,
+    "recall": 0.9646,
+    "f1": 0.9658
+  },
+  "quality_gate_matrix": {
+    "error_and_flagged": 11,
+    "error_not_flagged": 2,
+    "clean_and_flagged": 20,
+    "clean_not_flagged": 33
+  },
+  "quality_gate_error_catch_rate_pct": 84.62,
+  "error_document_count": 13
+}

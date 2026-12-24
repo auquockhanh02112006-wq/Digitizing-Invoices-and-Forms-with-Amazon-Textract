@@ -1,0 +1,274 @@
+[
+  {
+    "file": "FRM_002.png",
+    "doc_type": "form",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 66.0,
+    "min_confidence": 36.57,
+    "review_reasons": [
+      "Average confidence 66.00% < 90.0%",
+      "Fields below 82.0%: Urgent Request, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2, Table[1].R8C1, Table[1].R8C2, Table[1].R9C1, Table[1].R9C2, Table[1].R10C1, Table[1].R10C2, Table[2].R1C1, Table[2].R1C2, Table[2].R1C3"
+    ],
+    "mismatches": [
+      {
+        "field": "Department",
+        "error_type": "MISMATCH",
+        "expected": "AI Research",
+        "predicted": "Al Research"
+      }
+    ]
+  },
+  {
+    "file": "FRM_006.png",
+    "doc_type": "form",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 73.99,
+    "min_confidence": 34.81,
+    "review_reasons": [
+      "Average confidence 73.99% < 90.0%",
+      "Fields below 82.0%: Urgent Request, DDB Encryption, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2"
+    ],
+    "mismatches": [
+      {
+        "field": "Department",
+        "error_type": "MISMATCH",
+        "expected": "AI Research",
+        "predicted": "Al Research"
+      }
+    ]
+  },
+  {
+    "file": "FRM_007.png",
+    "doc_type": "form",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 63.04,
+    "min_confidence": 34.74,
+    "review_reasons": [
+      "Average confidence 63.04% < 90.0%",
+      "Fields below 82.0%: Urgent Request, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2, Table[1].R8C1, Table[1].R8C2, Table[1].R9C1, Table[1].R9C2, Table[1].R10C1, Table[1].R10C2, Table[2].R1C1, Table[2].R1C2, Table[2].R1C3"
+    ],
+    "mismatches": [
+      {
+        "field": "Department",
+        "error_type": "MISMATCH",
+        "expected": "AI Research",
+        "predicted": "Al Research"
+      }
+    ]
+  },
+  {
+    "file": "FRM_009.png",
+    "doc_type": "form",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 60.09,
+    "min_confidence": 36.08,
+    "review_reasons": [
+      "Average confidence 60.09% < 90.0%",
+      "Fields below 82.0%: Requested Resources Schedule, Urgent Request, Table[1].R1C1, Table[1].R1C2, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2, Table[1].R8C1, Table[1].R8C2, Table[1].R9C1, Table[1].R9C2, Table[1].R10C1, Table[1].R10C2, Table[2].R1C1, Table[2].R1C2, Table[2].R1C3"
+    ],
+    "mismatches": [
+      {
+        "field": "Department",
+        "error_type": "MISMATCH",
+        "expected": "AI Research",
+        "predicted": "Al Research"
+      }
+    ]
+  },
+  {
+    "file": "FRM_012.png",
+    "doc_type": "form",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 67.43,
+    "min_confidence": 30.59,
+    "review_reasons": [
+      "Average confidence 67.43% < 90.0%",
+      "Fields below 82.0%: Department, Urgent Request, DDB Encryption, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2"
+    ],
+    "mismatches": [
+      {
+        "field": "Department",
+        "error_type": "MISMATCH",
+        "expected": "AI Research",
+        "predicted": "Al Research"
+      }
+    ]
+  },
+  {
+    "file": "FRM_014.png",
+    "doc_type": "form",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 61.05,
+    "min_confidence": 32.71,
+    "review_reasons": [
+      "Average confidence 61.05% < 90.0%",
+      "Fields below 82.0%: Resource Item, Urgent Request, Table[1].R1C1, Table[1].R1C2, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2, Table[1].R8C1, Table[1].R8C2, Table[1].R9C1, Table[1].R9C2, Table[2].R1C1, Table[2].R1C2, Table[2].R1C3"
+    ],
+    "mismatches": [
+      {
+        "field": "Department",
+        "error_type": "MISMATCH",
+        "expected": "AI Research",
+        "predicted": "Al Research"
+      }
+    ]
+  },
+  {
+    "file": "FRM_015.png",
+    "doc_type": "form",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 64.96,
+    "min_confidence": 31.37,
+    "review_reasons": [
+      "Average confidence 64.96% < 90.0%",
+      "Fields below 82.0%: Department, Urgent Request, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2, Table[1].R8C1, Table[2].R1C1, Table[2].R1C2, Table[2].R1C3"
+    ],
+    "mismatches": [
+      {
+        "field": "Department",
+        "error_type": "MISMATCH",
+        "expected": "Finance Ops",
+        "predicted": "F\u00ednance Ops"
+      }
+    ]
+  },
+  {
+    "file": "FRM_018.png",
+    "doc_type": "form",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 71.46,
+    "min_confidence": 30.44,
+    "review_reasons": [
+      "Average confidence 71.46% < 90.0%",
+      "Fields below 82.0%: Urgent Request, Table[1].R2C1, Table[1].R2C2, Table[1].R3C1, Table[1].R3C2, Table[1].R4C1, Table[1].R4C2, Table[1].R5C1, Table[1].R5C2, Table[1].R6C1, Table[1].R6C2, Table[1].R7C1, Table[1].R7C2"
+    ],
+    "mismatches": [
+      {
+        "field": "Department",
+        "error_type": "MISMATCH",
+        "expected": "AI Research",
+        "predicted": "Al Research"
+      }
+    ]
+  },
+  {
+    "file": "INV_002.jpg",
+    "doc_type": "invoice",
+    "heavy_noise": false,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 98.1,
+    "min_confidence": 74.45,
+    "review_reasons": [
+      "Missing required fields: vendorname",
+      "Fields below 82.0%: NAME, RECEIVER_NAME"
+    ],
+    "mismatches": [
+      {
+        "field": "VENDOR_NAME",
+        "error_type": "MISSING",
+        "expected": "Bailey-Duarte",
+        "predicted": ""
+      }
+    ]
+  },
+  {
+    "file": "INV_019.jpg",
+    "doc_type": "invoice",
+    "heavy_noise": true,
+    "needs_review": false,
+    "caught_by_quality_gate": false,
+    "avg_confidence": 99.88,
+    "min_confidence": 98.95,
+    "review_reasons": [],
+    "mismatches": [
+      {
+        "field": "VENDOR_NAME",
+        "error_type": "MISMATCH",
+        "expected": "Espinoza, Johns and Campbell",
+        "predicted": "Johns and Campbell\nEspinoza,"
+      }
+    ]
+  },
+  {
+    "file": "INV_020.jpg",
+    "doc_type": "invoice",
+    "heavy_noise": true,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 94.06,
+    "min_confidence": 47.22,
+    "review_reasons": [
+      "Fields below 82.0%: NAME, VENDOR_NAME, LineItem[1].ITEM, LineItem[4].ITEM"
+    ],
+    "mismatches": [
+      {
+        "field": "VENDOR_NAME",
+        "error_type": "MISMATCH",
+        "expected": "Martinez, Johnson and Mills",
+        "predicted": "Johnson and Mills\nMartinez,"
+      }
+    ]
+  },
+  {
+    "file": "INV_021.jpg",
+    "doc_type": "invoice",
+    "heavy_noise": true,
+    "needs_review": true,
+    "caught_by_quality_gate": true,
+    "avg_confidence": 94.44,
+    "min_confidence": 52.29,
+    "review_reasons": [
+      "Fields below 82.0%: LineItem[3].QUANTITY, LineItem[3].EXPENSE_ROW, LineItem[4].EXPENSE_ROW",
+      "Arithmetic mismatch: SUBTOTAL (1637.00) + TAX (163.71) != TOTAL (1800.00)"
+    ],
+    "mismatches": [
+      {
+        "field": "SUBTOTAL",
+        "error_type": "MISMATCH",
+        "expected": "1637.09",
+        "predicted": "$1637.00"
+      },
+      {
+        "field": "TOTAL",
+        "error_type": "MISMATCH",
+        "expected": "1800.80",
+        "predicted": "$1800.00"
+      }
+    ]
+  },
+  {
+    "file": "RCP_020.jpg",
+    "doc_type": "receipt",
+    "heavy_noise": true,
+    "needs_review": false,
+    "caught_by_quality_gate": false,
+    "avg_confidence": 99.95,
+    "min_confidence": 99.66,
+    "review_reasons": [],
+    "mismatches": [
+      {
+        "field": "VENDOR_NAME",
+        "error_type": "MISMATCH",
+        "expected": "Hoffman, Morris and Villanueva Mart",
+        "predicted": "Morris and Villanueva Mart"
+      }
+    ]
+  }
+]

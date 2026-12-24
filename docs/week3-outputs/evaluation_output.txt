@@ -1,0 +1,11 @@
+=== Evaluation Output (UTC: 2026-12-24T14:49:01Z) ===
+Evaluated 66 documents -> saved eval/results/per_field_metrics.csv
+Saved 13 error case(s) -> eval/results\error_cases.json
+Macro Avg -> Precision: 0.9669 | Recall: 0.9646 | F1: 0.9658
+Quality Gate Error Catch Rate: 84.62%
+Quality Gate Matrix: {
+  "error_and_flagged": 11,
+  "error_not_flagged": 2,
+  "clean_and_flagged": 20,
+  "clean_not_flagged": 33
+}

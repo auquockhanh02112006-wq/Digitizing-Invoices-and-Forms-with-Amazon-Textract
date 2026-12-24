@@ -158,6 +158,54 @@ def evaluate_predictions(gt_records: list[dict], preds: dict):
     return rows, macro, gate_matrix, catch_rate
 
 
+def collect_error_cases(gt_records: list[dict], preds: dict) -> list[dict]:
+    """Collect per-document field-level OCR mismatches/omissions for root-cause error analysis."""
+    cases = []
+    for gt in gt_records:
+        item = preds.get(gt["file"], {})
+        pred_fields = {
+            norm_key(k): v.get("value", "")
+            for k, v in item.get("fields", {}).items()
+        }
+        flagged = bool(item.get("needs_review", True))
+        mismatches = []
+        for field, truth in gt["fields"].items():
+            got = pred_fields.get(norm_key(field))
+            if got is None or str(got).strip() == "":
+                mismatches.append(
+                    {
+                        "field": field,
+                        "error_type": "MISSING",
+                        "expected": str(truth),
+                        "predicted": "",
+                    }
+                )
+            elif norm_val(field, got) != norm_val(field, truth):
+                mismatches.append(
+                    {
+                        "field": field,
+                        "error_type": "MISMATCH",
+                        "expected": str(truth),
+                        "predicted": str(got),
+                    }
+                )
+        if mismatches:
+            cases.append(
+                {
+                    "file": gt["file"],
+                    "doc_type": gt["doc_type"],
+                    "heavy_noise": bool(gt.get("heavy_noise", False)),
+                    "needs_review": flagged,
+                    "caught_by_quality_gate": flagged,
+                    "avg_confidence": float(item.get("avg_confidence", 0.0)),
+                    "min_confidence": float(item.get("min_confidence", 0.0)),
+                    "review_reasons": list(item.get("review_reasons", [])),
+                    "mismatches": mismatches,
+                }
+            )
+    return cases
+
+
 def main():
     ap = argparse.ArgumentParser(description="Evaluate Textract per-field accuracy.")
     ap.add_argument("--table", default="Documents", help="DynamoDB table name")
@@ -188,6 +236,7 @@ def main():
             gt_records.append(json.load(f))
 
     rows, macro, gate_matrix, catch_rate = evaluate_predictions(gt_records, preds)
+    error_cases = collect_error_cases(gt_records, preds)
 
     out_dir = os.path.dirname(args.out)
     if out_dir:
@@ -231,11 +280,17 @@ def main():
         "macro_avg": macro,
         "quality_gate_matrix": gate_matrix,
         "quality_gate_error_catch_rate_pct": catch_rate,
+        "error_document_count": len(error_cases),
     }
     with open(summary_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
+    errors_path = os.path.join(out_dir or ".", "error_cases.json")
+    with open(errors_path, "w", encoding="utf-8") as f:
+        json.dump(error_cases, f, indent=2)
+
     print(f"Evaluated {len(gt_records)} documents -> saved {args.out}")
+    print(f"Saved {len(error_cases)} error case(s) -> {errors_path}")
     print(
         f"Macro Avg -> Precision: {macro['precision']:.4f} | Recall: {macro['recall']:.4f} | F1: {macro['f1']:.4f}"
     )

@@ -78,6 +78,15 @@ def test_evaluate_predictions_counts_fp_fn_and_gate_matrix():
     }
     assert catch_rate == 100.0
 
+    error_cases = mod.collect_error_cases(gt_records, preds)
+    assert len(error_cases) == 1
+    assert error_cases[0]["file"] == "INV_002.jpg"
+    assert error_cases[0]["caught_by_quality_gate"] is True
+    assert {m["field"]: m["error_type"] for m in error_cases[0]["mismatches"]} == {
+        "VENDOR_NAME": "MISMATCH",
+        "TOTAL": "MISSING",
+    }
+
 
 def test_generated_66_samples_and_ground_truth_integrity():
     gt_files = sorted(glob.glob(str(ROOT / "eval" / "ground_truth" / "*.json")))
