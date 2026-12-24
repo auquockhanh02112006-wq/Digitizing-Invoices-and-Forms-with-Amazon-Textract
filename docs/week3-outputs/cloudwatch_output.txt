@@ -1,0 +1,41 @@
+=== AWS Caller Identity (UTC: 2026-12-24T14:42:53Z) ===
+----------------------------------------------------------------------------------------------------------
+|                                            GetCallerIdentity                                           |
++---------+----------------------------------------------------------------------------------------------+
+|  Account|  550016903850                                                                                |
+|  Arn    |  arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn   |
+|  UserId |  AROAYAD4P5KVLMHHYWOHL:user5779302=24110246@student.hcmute.edu.vn                            |
++---------+----------------------------------------------------------------------------------------------+
+[exit_code=0]
+
+=== Deploy CloudWatch (infra/06_cloudwatch.sh) (UTC: 2026-12-24T14:42:55Z) ===
+CloudWatch monitoring deployed!
+  Dashboard : DocDigitize-Textract-Dashboard
+  Alarm 1   : DocDigitize-Textract-FailedDocuments (DocumentsFailed >= 1)
+  Alarm 2   : DocDigitize-Textract-HighManualReviewRate (ReviewRate > 35%)
+[exit_code=0]
+
+=== Verify Dashboards (UTC: 2026-12-24T14:43:06Z) ===
+--------------------------------------------------------------------------------------------------
+|                                         ListDashboards                                         |
++------------------------------------------------------------------------------------------------+
+||                                       DashboardEntries                                       ||
+|+---------------+------------------------------------------------------------------------------+|
+||  DashboardArn |  arn:aws:cloudwatch::550016903850:dashboard/DocDigitize-Textract-Dashboard   ||
+||  DashboardName|  DocDigitize-Textract-Dashboard                                              ||
+||  LastModified |  2026-12-24T21:43:10+07:00                                                   ||
+||  Size         |  2322                                                                        ||
+|+---------------+------------------------------------------------------------------------------+|
+[exit_code=0]
+
+=== Verify 2 Alarms (UTC: 2026-12-24T14:43:07Z) ===
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                               DescribeAlarms                                                                                |
++------------------------------------------------------------+---------------------------------------------+--------------------------------+--------------------+------------+
+|                           Actions                          |                    Name                     |           Operator             |       State        | Threshold  |
++------------------------------------------------------------+---------------------------------------------+--------------------------------+--------------------+------------+
+|  arn:aws:sns:us-east-1:550016903850:textract-manual-review |  DocDigitize-Textract-FailedDocuments       |  GreaterThanOrEqualToThreshold |  INSUFFICIENT_DATA |  1.0       |
+|  arn:aws:sns:us-east-1:550016903850:textract-manual-review |  DocDigitize-Textract-HighManualReviewRate  |  GreaterThanThreshold          |  INSUFFICIENT_DATA |  35.0      |
++------------------------------------------------------------+---------------------------------------------+--------------------------------+--------------------+------------+
+[exit_code=0]
+

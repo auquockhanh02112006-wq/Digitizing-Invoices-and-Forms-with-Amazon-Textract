@@ -1,0 +1,560 @@
+doc_id,doc_type,field_name,extracted_value,confidence
+dc7ecf367ec0ed97,form,Applicant ID,EMP-202601,95.24
+dc7ecf367ec0ed97,form,Artifact,,99.64
+dc7ecf367ec0ed97,form,Department,Cloud Engineering,95.43
+dc7ecf367ec0ed97,form,Estimated Budget,$2550.75,95.51
+dc7ecf367ec0ed97,form,Full Name,Patrick Douglas,94.93
+dc7ecf367ec0ed97,form,Request Date,10/31/2026,95.43
+dc7ecf367ec0ed97,form,Requested Resources Schedule,,97.61
+dc7ecf367ec0ed97,form,Urgent Request,NOT_SELECTED,66.11
+f277c405fb2052aa,form,Applicant ID,EMP-202602,95.58
+f277c405fb2052aa,form,Department,Al Research,82.98
+f277c405fb2052aa,form,Estimated Budget,$1154.00,95.7
+f277c405fb2052aa,form,Full Name,Gary Wilson,95.19
+f277c405fb2052aa,form,Request Date,11/06/2026,95.64
+f277c405fb2052aa,form,Requested,,100
+f277c405fb2052aa,form,Urgent Request,SELECTED,68.46
+a8aaf8ec52472eed,form,Applicant ID,EMP-202603,95.12
+a8aaf8ec52472eed,form,Department,Cloud Engineering,95.3
+a8aaf8ec52472eed,form,Estimated Budget,$2042.03,95.28
+a8aaf8ec52472eed,form,Full Name,Jill Thomas,94.43
+a8aaf8ec52472eed,form,Request Date,11/24/2026,95.42
+a8aaf8ec52472eed,form,Urgent Request,NOT_SELECTED,70.75
+ea4f9143a99ad65f,form,Applicant ID,EMP-202604,95.47
+ea4f9143a99ad65f,form,DDB Encryption,S3 &,39.46
+ea4f9143a99ad65f,form,Department,Security Audit,95.44
+ea4f9143a99ad65f,form,Estimated Budget,$363.23,95.56
+ea4f9143a99ad65f,form,Full Name,Gary Thomas,95.07
+ea4f9143a99ad65f,form,Request Date,12/01/2026,95.58
+ea4f9143a99ad65f,form,Requested Resources Schedule,,65.97
+ea4f9143a99ad65f,form,Urgent Request,SELECTED,71.09
+dd40c09731383e22,form,Applicant ID,EMP-202605,95.32
+dd40c09731383e22,form,Department,Finance Ops,90.79
+dd40c09731383e22,form,Estimated Budget,$2796.24,95.42
+dd40c09731383e22,form,Full Name,Edward Ellis,94.39
+dd40c09731383e22,form,Request Date,11/13/2026,95.34
+dd40c09731383e22,form,Urgent Request,NOT_SELECTED,70.9
+260c74683febf93b,form,Applicant ID,EMP-202606,95.56
+260c74683febf93b,form,DDB Encryption,S3 &,39.89
+260c74683febf93b,form,Department,Al Research,88.56
+260c74683febf93b,form,Estimated Budget,$2862.80,95.64
+260c74683febf93b,form,Full Name,Joshua Murphy,86.69
+260c74683febf93b,form,Request Date,11/13/2026,95.63
+260c74683febf93b,form,Requested Resources Schedule,,97.82
+260c74683febf93b,form,Urgent Request,SELECTED,70.36
+c4cb34ee9915142e,form,Applicant ID,EMP-202607,95.37
+c4cb34ee9915142e,form,Department,Al Research,88.4
+c4cb34ee9915142e,form,Estimated Budget,$2611.40,95.46
+c4cb34ee9915142e,form,Full Name,Michael Livingston,94.84
+c4cb34ee9915142e,form,Request Date,12/08/2026,95.55
+c4cb34ee9915142e,form,Urgent Request,NOT_SELECTED,76.27
+7fb037cb56a2fed1,form,Applicant ID,EMP-202608,95.58
+7fb037cb56a2fed1,form,Department,Security Audit,95.41
+7fb037cb56a2fed1,form,Estimated Budget,$1736.63,95.72
+7fb037cb56a2fed1,form,Full Name,Mackenzie Randall,95.1
+7fb037cb56a2fed1,form,Request Date,12/01/2026,95.63
+7fb037cb56a2fed1,form,Requested,,100
+7fb037cb56a2fed1,form,Urgent Request,SELECTED,69.19
+d9082f1a08acd5a4,form,Applicant ID,EMP-202609,95.3
+d9082f1a08acd5a4,form,Department,Al Research,89.04
+d9082f1a08acd5a4,form,Estimated Budget,$726.13,95.58
+d9082f1a08acd5a4,form,Full Name,Christine Bell,94.86
+d9082f1a08acd5a4,form,Request Date,11/10/2026,95.47
+d9082f1a08acd5a4,form,Requested Resources Schedule,,65.81
+d9082f1a08acd5a4,form,Urgent Request,NOT_SELECTED,67.77
+26738801909b70a8,form,Applicant ID,EMP-202610,95.33
+26738801909b70a8,form,Department,Cloud Engineering,95.54
+26738801909b70a8,form,Estimated Budget,$2861.24,95.69
+26738801909b70a8,form,Full Name,James Thompson,94.89
+26738801909b70a8,form,Quality,,99.96
+26738801909b70a8,form,Request Date,11/06/2026,95.5
+26738801909b70a8,form,Requested Resources Schedule,,72.54
+26738801909b70a8,form,Resource Item KMS Dedicated Key CloudWatch Dashboard,,40.17
+26738801909b70a8,form,Urgent Request,SELECTED,69.24
+3cd14a95d3dfb85e,form,Applicant ID,EMP-202611,95.29
+3cd14a95d3dfb85e,form,Department,Security Audit,95.55
+3cd14a95d3dfb85e,form,Estimated Budget,$2427.03,95.52
+3cd14a95d3dfb85e,form,Full Name,Darlene Cook,94.74
+3cd14a95d3dfb85e,form,Request Date,11/25/2026,95.45
+3cd14a95d3dfb85e,form,Urgent Request,NOT_SELECTED,68.75
+b8e9822747e5c182,form,Applicant ID,EMP-202612,95.58
+b8e9822747e5c182,form,DDB Encryption,S3 &,43.13
+b8e9822747e5c182,form,Department,Al Research,53.66
+b8e9822747e5c182,form,Estimated Budget,$1730.83,95.62
+b8e9822747e5c182,form,Full Name,Sandra Pham,95.12
+b8e9822747e5c182,form,Request Date,12/05/2026,95.64
+b8e9822747e5c182,form,Requested Resources Schedule,,92.92
+b8e9822747e5c182,form,Urgent Request,SELECTED,70.36
+a4c16e1b0746f7ca,form,Applicant ID,EMP-202613,95.1
+a4c16e1b0746f7ca,form,Artifact,,98.33
+a4c16e1b0746f7ca,form,Department,Cloud Engineering,95.18
+a4c16e1b0746f7ca,form,Estimated Budget,$2996.67,95.21
+a4c16e1b0746f7ca,form,Full Name,Gina Johnson,94.55
+a4c16e1b0746f7ca,form,Request Date,11/04/2026,95.33
+a4c16e1b0746f7ca,form,Requested Resources Schedule,,60.83
+a4c16e1b0746f7ca,form,Urgent Request,NOT_SELECTED,70.75
+70c818a1b2daf849,form,Applicant ID,EMP-202614,95.35
+70c818a1b2daf849,form,Department,Al Research,94.86
+70c818a1b2daf849,form,Estimated Budget,$1803.36,95.62
+70c818a1b2daf849,form,Full Name,Mary Mcmahon,94.92
+70c818a1b2daf849,form,Request Date,11/09/2026,95.44
+70c818a1b2daf849,form,Resource Item,,46.82
+70c818a1b2daf849,form,Urgent Request,SELECTED,70.9
+982971c59f96952b,form,Applicant ID,EMP-202615,95.18
+982971c59f96952b,form,Department,Fínance Ops,68.07
+982971c59f96952b,form,Estimated Budget,$2902.45,95.38
+982971c59f96952b,form,Full Name,Daniel Bryant,94.53
+982971c59f96952b,form,Request Date,11/07/2026,95.4
+982971c59f96952b,form,Urgent Request,NOT_SELECTED,67.77
+77d8dc24b2881928,form,Applicant ID,EMP-202616,95.55
+77d8dc24b2881928,form,DDB Encryption,S3 &,37.08
+77d8dc24b2881928,form,Department,Security Audit,95.47
+77d8dc24b2881928,form,Estimated Budget,$1134.11,95.65
+77d8dc24b2881928,form,Full Name,Jaclyn Peters,95.09
+77d8dc24b2881928,form,Request Date,11/03/2026,95.65
+77d8dc24b2881928,form,Requested,,99.92
+77d8dc24b2881928,form,Urgent Request,SELECTED,70.61
+207a84d398c97c8e,form,Applicant ID,EMP-202617,95.37
+207a84d398c97c8e,form,Department,Finance Ops,95.33
+207a84d398c97c8e,form,Estimated Budget,$654.19,95.49
+207a84d398c97c8e,form,Full Name,Alexandra Davis,94.77
+207a84d398c97c8e,form,Request Date,11/10/2026,95.53
+207a84d398c97c8e,form,Urgent Request,NOT_SELECTED,76.03
+5dedec5345fd7146,form,Applicant ID,EMP-202618,95.52
+5dedec5345fd7146,form,Department,Al Research,82.94
+5dedec5345fd7146,form,Estimated Budget,$575.21,95.69
+5dedec5345fd7146,form,Full Name,Terri Clark,95.19
+5dedec5345fd7146,form,Request Date,11/26/2026,95.66
+5dedec5345fd7146,form,Urgent Request,SELECTED,72.27
+6444708d71457f5f,form,Applicant ID,EMP-202619,92.22
+6444708d71457f5f,form,Department,Cloud Engineering,73.81
+6444708d71457f5f,form,Estimated Budget,$2572.47,63.12
+6444708d71457f5f,form,Full Name,Eric Bradley,75.68
+6444708d71457f5f,form,Request Date,11/28/2026,71.46
+6444708d71457f5f,form,Requested Resources Schedule,,78.05
+6444708d71457f5f,form,Urgent Request,NOT_SELECTED,71.83
+b394e535a67d71d7,form,Applicant ID,EMP-202620,95.61
+b394e535a67d71d7,form,Department,Finance Ops,95.51
+b394e535a67d71d7,form,Estimated Budget,$2221.54,95.64
+b394e535a67d71d7,form,Full Name,Leah Anderson,92.71
+b394e535a67d71d7,form,Request Date,10/26/2026,95.68
+b394e535a67d71d7,form,Requested Resources Schedule,,94.07
+b394e535a67d71d7,form,Resource Item Quantity Purpose KMS Dedicated Key 2 S3 & DDB CloudWatch Dashboard 1 Quality,Encryption Monitoring,52.3
+b394e535a67d71d7,form,Urgent Request,SELECTED,73.05
+cefd801e6fe8c54b,form,Applicant ID,EMP-202621,77.97
+cefd801e6fe8c54b,form,Department,Cloud Engineering,91.19
+cefd801e6fe8c54b,form,Estimated Budget,$1641.98,94.8
+cefd801e6fe8c54b,form,Full Name,Jason Lopez,64.46
+cefd801e6fe8c54b,form,Request Date,11/29/2026,63.61
+cefd801e6fe8c54b,form,Urgent Request,NOT_SELECTED,80.42
+cc7cbe280f1eba75,form,Applicant ID,EMP-202622,95.65
+cc7cbe280f1eba75,form,Department,Cloud Engineering,95.52
+cc7cbe280f1eba75,form,Estimated Budget,$1230.39,95.65
+cc7cbe280f1eba75,form,Full Name,Crystal Harding,95.3
+cc7cbe280f1eba75,form,Request Date,11/16/2026,95.73
+cc7cbe280f1eba75,form,Requested Resources Schedule,,85.72
+cc7cbe280f1eba75,form,Urgent Request,SELECTED,75.1
+1f3b3422eb1874d7,invoice,AMOUNT_DUE,$1394.04,100
+1f3b3422eb1874d7,invoice,INVOICE_RECEIPT_DATE,11/26/2026,100
+1f3b3422eb1874d7,invoice,INVOICE_RECEIPT_ID,INV-2026-001,99.99
+1f3b3422eb1874d7,invoice,NAME,"Howell, Fisher and Armstrong",99.99
+1f3b3422eb1874d7,invoice,RECEIVER_NAME,Laurie Allen (Synthetic Corp),99.97
+1f3b3422eb1874d7,invoice,SUBTOTAL,$1267.31,100
+1f3b3422eb1874d7,invoice,TAX,$126.73,99.98
+1f3b3422eb1874d7,invoice,TOTAL,$1394.04,100
+1f3b3422eb1874d7,invoice,VENDOR_NAME,"Howell, Fisher and Armstrong",99.99
+68a5be6ff0b2edd4,invoice,AMOUNT_DUE,$3178.58,100
+68a5be6ff0b2edd4,invoice,INVOICE_RECEIPT_DATE,11/13/2026,99.97
+68a5be6ff0b2edd4,invoice,INVOICE_RECEIPT_ID,INV-2026-002,99.99
+68a5be6ff0b2edd4,invoice,NAME,"Zoe Palmer Demo Division
+-",74.45
+68a5be6ff0b2edd4,invoice,RECEIVER_NAME,"Zoe Palmer Demo Division
+-",74.45
+68a5be6ff0b2edd4,invoice,SUBTOTAL,$2889.62,100
+68a5be6ff0b2edd4,invoice,TAX,$288.96,99.99
+68a5be6ff0b2edd4,invoice,TOTAL,$3178.58,100
+c74d65710c286d18,invoice,ADDRESS,"Moran, Parker and Abbott
+Stevenland, MO 77272",99.99
+c74d65710c286d18,invoice,ADDRESS_BLOCK,"Stevenland, MO 77272",99.99
+c74d65710c286d18,invoice,AMOUNT_DUE,$1172.98,100
+c74d65710c286d18,invoice,CITY,"Stevenland,",100
+c74d65710c286d18,invoice,INVOICE_RECEIPT_DATE,11/14/2026,99.99
+c74d65710c286d18,invoice,INVOICE_RECEIPT_ID,INV-2026-003,99.81
+c74d65710c286d18,invoice,NAME,Sharon Coleman (Sandbox LLC),98.11
+c74d65710c286d18,invoice,RECEIVER_NAME,Sharon Coleman (Sandbox LLC),98.11
+c74d65710c286d18,invoice,STATE,MO,99.99
+c74d65710c286d18,invoice,SUBTOTAL,$1066.35,100
+c74d65710c286d18,invoice,TAX,$106.63,99.98
+c74d65710c286d18,invoice,TOTAL,$1172.98,100
+c74d65710c286d18,invoice,VENDOR_ADDRESS,"Moran, Parker and Abbott
+Stevenland, MO 77272",99.99
+c74d65710c286d18,invoice,VENDOR_NAME,"Moran, Parker and Abbott",83.77
+c74d65710c286d18,invoice,ZIP_CODE,77272,100
+71123b5069041ae2,invoice,AMOUNT_DUE,$2175.40,100
+71123b5069041ae2,invoice,INVOICE_RECEIPT_DATE,10/14/2026,100
+71123b5069041ae2,invoice,INVOICE_RECEIPT_ID,INV-2026-004,99.99
+71123b5069041ae2,invoice,NAME,"Trujillo, Johnston and Cannon",99.99
+71123b5069041ae2,invoice,RECEIVER_NAME,Kelly Santiago (Synthetic Corp),99.95
+71123b5069041ae2,invoice,SUBTOTAL,$1977.64,99.99
+71123b5069041ae2,invoice,TAX,$197.76,99.98
+71123b5069041ae2,invoice,TOTAL,$2175.40,100
+71123b5069041ae2,invoice,VENDOR_NAME,"Trujillo, Johnston and Cannon",99.99
+34e416a3eaa45d30,invoice,AMOUNT_DUE,$872.30,100
+34e416a3eaa45d30,invoice,INVOICE_RECEIPT_DATE,11/24/2026,99.97
+34e416a3eaa45d30,invoice,INVOICE_RECEIPT_ID,INV-2026-005,99.99
+34e416a3eaa45d30,invoice,NAME,Sims Group,99.41
+34e416a3eaa45d30,invoice,SUBTOTAL,$793.00,100
+34e416a3eaa45d30,invoice,TAX,$79.30,99.99
+34e416a3eaa45d30,invoice,TOTAL,$872.30,100
+34e416a3eaa45d30,invoice,VENDOR_NAME,Sims Group,99.41
+680a55dade1edcd2,invoice,ADDRESS,"Hernandez PLC
+Wardborough, KS 91287",99.98
+680a55dade1edcd2,invoice,ADDRESS_BLOCK,"Wardborough, KS 91287",98.62
+680a55dade1edcd2,invoice,AMOUNT_DUE,$3125.54,100
+680a55dade1edcd2,invoice,CITY,"Wardborough,",100
+680a55dade1edcd2,invoice,INVOICE_RECEIPT_DATE,11/23/2026,99.99
+680a55dade1edcd2,invoice,INVOICE_RECEIPT_ID,INV-2026-006,99.93
+680a55dade1edcd2,invoice,NAME,Hernandez PLC,99.82
+680a55dade1edcd2,invoice,RECEIVER_NAME,Mr. Ronald Morton (Sandbox LLC),98.73
+680a55dade1edcd2,invoice,STATE,KS,97.06
+680a55dade1edcd2,invoice,SUBTOTAL,$2841.40,100
+680a55dade1edcd2,invoice,TAX,$284.14,100
+680a55dade1edcd2,invoice,TOTAL,$3125.54,100
+680a55dade1edcd2,invoice,VENDOR_ADDRESS,"Hernandez PLC
+Wardborough, KS 91287",99.98
+680a55dade1edcd2,invoice,VENDOR_NAME,Hernandez PLC,99.82
+680a55dade1edcd2,invoice,ZIP_CODE,91287,98.83
+b3bf6c9985854d02,invoice,AMOUNT_DUE,$1408.44,100
+b3bf6c9985854d02,invoice,INVOICE_RECEIPT_DATE,11/25/2026,100
+b3bf6c9985854d02,invoice,INVOICE_RECEIPT_ID,INV-2026-007,99.99
+b3bf6c9985854d02,invoice,NAME,Coffey Ltd,99.99
+b3bf6c9985854d02,invoice,RECEIVER_NAME,Mariah Berger (Synthetic Corp),99.97
+b3bf6c9985854d02,invoice,SUBTOTAL,$1280.40,100
+b3bf6c9985854d02,invoice,TAX,$128.04,99.99
+b3bf6c9985854d02,invoice,TOTAL,$1408.44,100
+b3bf6c9985854d02,invoice,VENDOR_NAME,Coffey Ltd,99.99
+bba70b22b51c9c9e,invoice,AMOUNT_DUE,$1948.44,100
+bba70b22b51c9c9e,invoice,INVOICE_RECEIPT_DATE,11/03/2026,99.98
+bba70b22b51c9c9e,invoice,INVOICE_RECEIPT_ID,INV-2026-008,99.98
+bba70b22b51c9c9e,invoice,NAME,"Randolph, Miller and Leon",95.2
+bba70b22b51c9c9e,invoice,SUBTOTAL,$1771.31,99.98
+bba70b22b51c9c9e,invoice,TAX,$177.13,99.98
+bba70b22b51c9c9e,invoice,TOTAL,$1948.44,100
+bba70b22b51c9c9e,invoice,VENDOR_NAME,"Randolph, Miller and Leon",95.2
+bd0f3eac2511cc5f,invoice,ADDRESS,"Anderson, George and Schwartz
+South Elizabethberg, WY 77313",99.98
+bd0f3eac2511cc5f,invoice,ADDRESS_BLOCK,"South Elizabethberg, WY 77313",99.99
+bd0f3eac2511cc5f,invoice,AMOUNT_DUE,$2528.02,100
+bd0f3eac2511cc5f,invoice,CITY,"South Elizabethberg,",100
+bd0f3eac2511cc5f,invoice,INVOICE_RECEIPT_DATE,11/07/2026,99.99
+bd0f3eac2511cc5f,invoice,INVOICE_RECEIPT_ID,INV-2026-009,99.85
+bd0f3eac2511cc5f,invoice,NAME,"Anderson, George and Schwartz",99.55
+bd0f3eac2511cc5f,invoice,RECEIVER_NAME,Jason Morton (Sandbox LLC),98.25
+bd0f3eac2511cc5f,invoice,STATE,WY,99.96
+bd0f3eac2511cc5f,invoice,SUBTOTAL,$2298.20,100
+bd0f3eac2511cc5f,invoice,TAX,$229.82,99.99
+bd0f3eac2511cc5f,invoice,TOTAL,$2528.02,100
+bd0f3eac2511cc5f,invoice,VENDOR_ADDRESS,"Anderson, George and Schwartz
+South Elizabethberg, WY 77313",99.98
+bd0f3eac2511cc5f,invoice,VENDOR_NAME,"Anderson, George and Schwartz",99.55
+bd0f3eac2511cc5f,invoice,ZIP_CODE,77313,99.98
+8caaec06548b7a24,invoice,AMOUNT_DUE,$1705.87,100
+8caaec06548b7a24,invoice,INVOICE_RECEIPT_DATE,11/13/2026,100
+8caaec06548b7a24,invoice,INVOICE_RECEIPT_ID,INV-2026-010,99.99
+8caaec06548b7a24,invoice,NAME,Theresa Johnson (Synthetic Corp),99.76
+8caaec06548b7a24,invoice,RECEIVER_NAME,Theresa Johnson (Synthetic Corp),99.76
+8caaec06548b7a24,invoice,SUBTOTAL,$1550.79,100
+8caaec06548b7a24,invoice,TAX,$155.08,100
+8caaec06548b7a24,invoice,TOTAL,$1705.87,100
+8caaec06548b7a24,invoice,VENDOR_NAME,Williams LLC,99.28
+d751d46ed15b106e,invoice,AMOUNT_DUE,$1665.62,100
+d751d46ed15b106e,invoice,INVOICE_RECEIPT_DATE,10/24/2026,99.96
+d751d46ed15b106e,invoice,INVOICE_RECEIPT_ID,INV-2026-011,99.99
+d751d46ed15b106e,invoice,NAME,Duncan-Ballard,99.98
+d751d46ed15b106e,invoice,RECEIVER_NAME,Christine Hanson,71.19
+d751d46ed15b106e,invoice,SUBTOTAL,$1514.20,100
+d751d46ed15b106e,invoice,TAX,$151.42,99.99
+d751d46ed15b106e,invoice,TOTAL,$1665.62,100
+d751d46ed15b106e,invoice,VENDOR_NAME,Duncan-Ballard,99.98
+0da4b1abdb6bc5fb,invoice,ADDRESS,"Dorsey, Williams and Gardner
+Parrishborough, NJ 93686",99.83
+0da4b1abdb6bc5fb,invoice,ADDRESS_BLOCK,"Parrishborough, NJ 93686",100
+0da4b1abdb6bc5fb,invoice,AMOUNT_DUE,$1016.14,100
+0da4b1abdb6bc5fb,invoice,CITY,"Parrishborough,",100
+0da4b1abdb6bc5fb,invoice,INVOICE_RECEIPT_DATE,10/14/2026,99.99
+0da4b1abdb6bc5fb,invoice,INVOICE_RECEIPT_ID,INV-2026-012,99.73
+0da4b1abdb6bc5fb,invoice,NAME,Alicia Brewer (Sandbox LLC),99.57
+0da4b1abdb6bc5fb,invoice,RECEIVER_NAME,Alicia Brewer (Sandbox LLC),99.57
+0da4b1abdb6bc5fb,invoice,STATE,NJ,99.99
+0da4b1abdb6bc5fb,invoice,SUBTOTAL,$923.76,100
+0da4b1abdb6bc5fb,invoice,TAX,$92.38,100
+0da4b1abdb6bc5fb,invoice,TOTAL,$1016.14,100
+0da4b1abdb6bc5fb,invoice,VENDOR_ADDRESS,"Dorsey, Williams and Gardner
+Parrishborough, NJ 93686",99.83
+0da4b1abdb6bc5fb,invoice,VENDOR_NAME,"Dorsey, Williams and Gardner",98.98
+0da4b1abdb6bc5fb,invoice,ZIP_CODE,93686,100
+fa468d88fcda4c83,invoice,AMOUNT_DUE,$1948.17,100
+fa468d88fcda4c83,invoice,INVOICE_RECEIPT_DATE,10/28/2026,100
+fa468d88fcda4c83,invoice,INVOICE_RECEIPT_ID,INV-2026-013,99.99
+fa468d88fcda4c83,invoice,NAME,Parrish-Reyes,99.39
+fa468d88fcda4c83,invoice,RECEIVER_NAME,Dennis Jimenez (Synthetic Corp),98.72
+fa468d88fcda4c83,invoice,SUBTOTAL,$1771.06,100
+fa468d88fcda4c83,invoice,TAX,$177.11,99.99
+fa468d88fcda4c83,invoice,TOTAL,$1948.17,100
+fa468d88fcda4c83,invoice,VENDOR_NAME,Parrish-Reyes,99.39
+3160a13da3532cb1,invoice,AMOUNT_DUE,$913.64,100
+3160a13da3532cb1,invoice,INVOICE_RECEIPT_DATE,11/05/2026,99.97
+3160a13da3532cb1,invoice,INVOICE_RECEIPT_ID,INV-2026-014,99.99
+3160a13da3532cb1,invoice,NAME,Rose PLC,99.76
+3160a13da3532cb1,invoice,RECEIVER_NAME,"Sarah Hall Demo Division
+-",52.03
+3160a13da3532cb1,invoice,SUBTOTAL,$830.58,100
+3160a13da3532cb1,invoice,TAX,$83.06,99.99
+3160a13da3532cb1,invoice,TOTAL,$913.64,100
+3160a13da3532cb1,invoice,VENDOR_NAME,Rose PLC,99.76
+53284442c819b3dc,invoice,ADDRESS,"White, Johnson and Bradford
+North Christine, KY 73350",100
+53284442c819b3dc,invoice,ADDRESS_BLOCK,"North Christine, KY 73350",100
+53284442c819b3dc,invoice,AMOUNT_DUE,$1518.40,100
+53284442c819b3dc,invoice,CITY,"North Christine,",100
+53284442c819b3dc,invoice,INVOICE_RECEIPT_DATE,11/13/2026,99.99
+53284442c819b3dc,invoice,INVOICE_RECEIPT_ID,INV-2026-015,99.85
+53284442c819b3dc,invoice,NAME,"White, Johnson and Bradford",99.7
+53284442c819b3dc,invoice,RECEIVER_NAME,Monica Hudson (Sandbox LLC),99.57
+53284442c819b3dc,invoice,STATE,KY,99.99
+53284442c819b3dc,invoice,SUBTOTAL,$1380.36,100
+53284442c819b3dc,invoice,TAX,$138.04,99.99
+53284442c819b3dc,invoice,TOTAL,$1518.40,100
+53284442c819b3dc,invoice,VENDOR_ADDRESS,"White, Johnson and Bradford
+North Christine, KY 73350",100
+53284442c819b3dc,invoice,VENDOR_NAME,"White, Johnson and Bradford",99.7
+53284442c819b3dc,invoice,ZIP_CODE,73350,100
+2e120a7a2f51ff16,invoice,AMOUNT_DUE,$2238.81,100
+2e120a7a2f51ff16,invoice,INVOICE_RECEIPT_DATE,11/13/2026,100
+2e120a7a2f51ff16,invoice,INVOICE_RECEIPT_ID,INV-2026-016,99.99
+2e120a7a2f51ff16,invoice,NAME,Charlene Mccoy (Synthetic Corp),97.48
+2e120a7a2f51ff16,invoice,RECEIVER_NAME,Charlene Mccoy (Synthetic Corp),97.48
+2e120a7a2f51ff16,invoice,SUBTOTAL,$2035.28,100
+2e120a7a2f51ff16,invoice,TAX,$203.53,99.99
+2e120a7a2f51ff16,invoice,TOTAL,$2238.81,100
+2e120a7a2f51ff16,invoice,VENDOR_NAME,Jackson-Cohen,72.2
+1480dee9f146651e,invoice,AMOUNT_DUE,$1842.95,100
+1480dee9f146651e,invoice,INVOICE_RECEIPT_DATE,11/19/2026,99.93
+1480dee9f146651e,invoice,INVOICE_RECEIPT_ID,INV-2026-017,99.99
+1480dee9f146651e,invoice,NAME,Jenkins LLC,98.72
+1480dee9f146651e,invoice,RECEIVER_NAME,"Amy Young Demo Division
+-",89.12
+1480dee9f146651e,invoice,SUBTOTAL,$1675.41,100
+1480dee9f146651e,invoice,TAX,$167.54,99.99
+1480dee9f146651e,invoice,TOTAL,$1842.95,100
+1480dee9f146651e,invoice,VENDOR_NAME,Jenkins LLC,98.72
+bd4476d60b3b3425,invoice,ADDRESS,"Lawson-Pena
+South Leslieborough, PA 61144",99.97
+bd4476d60b3b3425,invoice,ADDRESS_BLOCK,"South Leslieborough, PA 61144",99.95
+bd4476d60b3b3425,invoice,AMOUNT_DUE,$1222.76,100
+bd4476d60b3b3425,invoice,CITY,"South Leslieborough,",99.95
+bd4476d60b3b3425,invoice,INVOICE_RECEIPT_DATE,12/08/2026,99.99
+bd4476d60b3b3425,invoice,INVOICE_RECEIPT_ID,INV-2026-018,99.88
+bd4476d60b3b3425,invoice,NAME,Lawson-Pena,99.48
+bd4476d60b3b3425,invoice,RECEIVER_NAME,Michael Wilson (Sandbox LLC),98.7
+bd4476d60b3b3425,invoice,STATE,PA,99.87
+bd4476d60b3b3425,invoice,SUBTOTAL,$1111.60,100
+bd4476d60b3b3425,invoice,TAX,$111.16,99.99
+bd4476d60b3b3425,invoice,TOTAL,$1222.76,100
+bd4476d60b3b3425,invoice,VENDOR_ADDRESS,"Lawson-Pena
+South Leslieborough, PA 61144",99.97
+bd4476d60b3b3425,invoice,VENDOR_NAME,Lawson-Pena,99.48
+bd4476d60b3b3425,invoice,ZIP_CODE,61144,99.98
+8dbaeaa304add898,invoice,AMOUNT_DUE,$743.30,100
+8dbaeaa304add898,invoice,INVOICE_RECEIPT_DATE,11/11/2026,99.99
+8dbaeaa304add898,invoice,INVOICE_RECEIPT_ID,INV-2026-019,99.99
+8dbaeaa304add898,invoice,NAME,"Johns and Campbell
+Espinoza,",100
+8dbaeaa304add898,invoice,RECEIVER_NAME,Marsh dynamic Corpl,99.95
+8dbaeaa304add898,invoice,SUBTOTAL,$675.73,99.99
+8dbaeaa304add898,invoice,TAX,$67.57,99.98
+8dbaeaa304add898,invoice,TOTAL,$743.30,100
+8dbaeaa304add898,invoice,VENDOR_NAME,"Johns and Campbell
+Espinoza,",100
+3fa1fa907c0818bc,invoice,AMOUNT_DUE,$2174.06,100
+3fa1fa907c0818bc,invoice,INVOICE_RECEIPT_DATE,12/06/2026,99.94
+3fa1fa907c0818bc,invoice,INVOICE_RECEIPT_ID,INV-2026-020,99.99
+3fa1fa907c0818bc,invoice,NAME,"Johnson and Mills
+Martinez,",73.26
+3fa1fa907c0818bc,invoice,SUBTOTAL,$1976.42,100
+3fa1fa907c0818bc,invoice,TAX,$197.64,99.96
+3fa1fa907c0818bc,invoice,TOTAL,$2174.06,100
+3fa1fa907c0818bc,invoice,VENDOR_NAME,"Johnson and Mills
+Martinez,",73.26
+b419ee8d47024dca,invoice,AMOUNT_DUE,$1800.00,99.99
+b419ee8d47024dca,invoice,INVOICE_RECEIPT_DATE,12/02/2026,99.98
+b419ee8d47024dca,invoice,INVOICE_RECEIPT_ID,INV-2026-021,99.71
+b419ee8d47024dca,invoice,NAME,"Johnson, Love and Weaver",98.06
+b419ee8d47024dca,invoice,RECEIVER_NAME,Joshua Butler (Sandbox LLC),93.21
+b419ee8d47024dca,invoice,SUBTOTAL,$1637.00,99.89
+b419ee8d47024dca,invoice,TAX,$163.71,99.95
+b419ee8d47024dca,invoice,TOTAL,$1800.00,99.99
+b419ee8d47024dca,invoice,VENDOR_NAME,"Johnson, Love and Weaver",98.06
+c540555048f17fc0,invoice,AMOUNT_DUE,$1142.46,100
+c540555048f17fc0,invoice,INVOICE_RECEIPT_DATE,10/11/2026,100
+c540555048f17fc0,invoice,INVOICE_RECEIPT_ID,INV-2026-022,99.99
+c540555048f17fc0,invoice,NAME,Dana Brown (Synthetic Corp),99.99
+c540555048f17fc0,invoice,RECEIVER_NAME,Dana Brown (Synthetic Corp),99.99
+c540555048f17fc0,invoice,SUBTOTAL,$1038.60,99.98
+c540555048f17fc0,invoice,TAX,$103.86,99.98
+c540555048f17fc0,invoice,TOTAL,$1142.46,100
+c540555048f17fc0,invoice,VENDOR_NAME,"Meyer, Paul and Brown",99.84
+e356ee8412a26ca3,receipt,INVOICE_RECEIPT_DATE,11/26/2026,99.99
+e356ee8412a26ca3,receipt,INVOICE_RECEIPT_ID,RCP-9001,99.74
+e356ee8412a26ca3,receipt,NAME,Ho Group Mart,99.9
+e356ee8412a26ca3,receipt,SUBTOTAL,$80.22,100
+e356ee8412a26ca3,receipt,TAX,$6.42,99.99
+e356ee8412a26ca3,receipt,TOTAL,$86.64,99.99
+e356ee8412a26ca3,receipt,VENDOR_NAME,Ho Group Mart,99.9
+759d4288de2bd8b6,receipt,INVOICE_RECEIPT_DATE,11/26/2026,100
+759d4288de2bd8b6,receipt,INVOICE_RECEIPT_ID,RCP-9002,99.68
+759d4288de2bd8b6,receipt,NAME,Cooper-Harris Mart,99.94
+759d4288de2bd8b6,receipt,SUBTOTAL,$82.25,100
+759d4288de2bd8b6,receipt,TAX,$6.58,100
+759d4288de2bd8b6,receipt,TOTAL,$88.83,100
+759d4288de2bd8b6,receipt,VENDOR_NAME,Cooper-Harris Mart,99.94
+7aaf5d5c99f46384,receipt,INVOICE_RECEIPT_DATE,11/24/2026,99.99
+7aaf5d5c99f46384,receipt,INVOICE_RECEIPT_ID,RCP-9003,99.75
+7aaf5d5c99f46384,receipt,NAME,"Shepherd, Prince and Nunez Mart",99.99
+7aaf5d5c99f46384,receipt,SUBTOTAL,$96.60,100
+7aaf5d5c99f46384,receipt,TAX,$7.73,100
+7aaf5d5c99f46384,receipt,TOTAL,$104.33,99.99
+7aaf5d5c99f46384,receipt,VENDOR_NAME,"Shepherd, Prince and Nunez Mart",99.99
+3a2149bcac7c799e,receipt,INVOICE_RECEIPT_DATE,11/26/2026,100
+3a2149bcac7c799e,receipt,INVOICE_RECEIPT_ID,RCP-9004,99.71
+3a2149bcac7c799e,receipt,NAME,Hernandez-English Mart,99.99
+3a2149bcac7c799e,receipt,SUBTOTAL,$106.44,100
+3a2149bcac7c799e,receipt,TAX,$8.52,100
+3a2149bcac7c799e,receipt,TOTAL,$114.96,100
+3a2149bcac7c799e,receipt,VENDOR_NAME,Hernandez-English Mart,99.99
+72afc1c8ecaf8e6b,receipt,INVOICE_RECEIPT_DATE,11/23/2026,99.99
+72afc1c8ecaf8e6b,receipt,INVOICE_RECEIPT_ID,RCP-9005,99.66
+72afc1c8ecaf8e6b,receipt,NAME,"Ortiz, Johnson and Thompson Mart",99.94
+72afc1c8ecaf8e6b,receipt,SUBTOTAL,$64.94,100
+72afc1c8ecaf8e6b,receipt,TAX,$5.20,100
+72afc1c8ecaf8e6b,receipt,TOTAL,$70.14,99.99
+72afc1c8ecaf8e6b,receipt,VENDOR_NAME,"Ortiz, Johnson and Thompson Mart",99.94
+7cf733aa5eef606c,receipt,INVOICE_RECEIPT_DATE,11/09/2026,100
+7cf733aa5eef606c,receipt,INVOICE_RECEIPT_ID,RCP-9006,99.72
+7cf733aa5eef606c,receipt,NAME,Taylor-Stevenson Mart,99.98
+7cf733aa5eef606c,receipt,SUBTOTAL,$87.44,100
+7cf733aa5eef606c,receipt,TAX,$7.00,100
+7cf733aa5eef606c,receipt,TOTAL,$94.44,100
+7cf733aa5eef606c,receipt,VENDOR_NAME,Taylor-Stevenson Mart,99.98
+ac24c75df0146dd4,receipt,INVOICE_RECEIPT_DATE,11/27/2026,99.98
+ac24c75df0146dd4,receipt,INVOICE_RECEIPT_ID,RCP-9007,99.85
+ac24c75df0146dd4,receipt,NAME,"Aguilar, Armstrong and Sosa Mart",99.17
+ac24c75df0146dd4,receipt,SUBTOTAL,$49.94,99.99
+ac24c75df0146dd4,receipt,TAX,$4.00,100
+ac24c75df0146dd4,receipt,TOTAL,$53.94,100
+ac24c75df0146dd4,receipt,VENDOR_NAME,"Aguilar, Armstrong and Sosa Mart",99.17
+89395dae72fa5ff8,receipt,INVOICE_RECEIPT_DATE,11/15/2026,100
+89395dae72fa5ff8,receipt,INVOICE_RECEIPT_ID,RCP-9008,99.91
+89395dae72fa5ff8,receipt,NAME,"Stanley, Sanford and Garcia Mart",99.84
+89395dae72fa5ff8,receipt,SUBTOTAL,$78.21,100
+89395dae72fa5ff8,receipt,TAX,$6.26,100
+89395dae72fa5ff8,receipt,TOTAL,$84.47,100
+89395dae72fa5ff8,receipt,VENDOR_NAME,"Stanley, Sanford and Garcia Mart",99.84
+b56687bbd45806b1,receipt,INVOICE_RECEIPT_DATE,11/18/2026,99.99
+b56687bbd45806b1,receipt,INVOICE_RECEIPT_ID,RCP-9009,99.82
+b56687bbd45806b1,receipt,NAME,"Green, Williams and Watkins Mart",99.96
+b56687bbd45806b1,receipt,SUBTOTAL,$69.95,100
+b56687bbd45806b1,receipt,TAX,$5.60,100
+b56687bbd45806b1,receipt,TOTAL,$75.55,100
+b56687bbd45806b1,receipt,VENDOR_NAME,"Green, Williams and Watkins Mart",99.96
+c87127a8986b6dd3,receipt,INVOICE_RECEIPT_DATE,11/27/2026,100
+c87127a8986b6dd3,receipt,INVOICE_RECEIPT_ID,RCP-9010,99.71
+c87127a8986b6dd3,receipt,NAME,Weaver-Howard Mart,99.94
+c87127a8986b6dd3,receipt,SUBTOTAL,$38.18,100
+c87127a8986b6dd3,receipt,TAX,$3.05,100
+c87127a8986b6dd3,receipt,TOTAL,$41.23,100
+c87127a8986b6dd3,receipt,VENDOR_NAME,Weaver-Howard Mart,99.94
+dbafc078ee6c1379,receipt,INVOICE_RECEIPT_DATE,12/02/2026,99.98
+dbafc078ee6c1379,receipt,INVOICE_RECEIPT_ID,RCP-9011,99.75
+dbafc078ee6c1379,receipt,NAME,Boone Ltd Mart,99.84
+dbafc078ee6c1379,receipt,SUBTOTAL,$61.48,100
+dbafc078ee6c1379,receipt,TAX,$4.92,100
+dbafc078ee6c1379,receipt,TOTAL,$66.40,99.99
+dbafc078ee6c1379,receipt,VENDOR_NAME,Boone Ltd Mart,99.84
+c1df5a8481fc59fb,receipt,INVOICE_RECEIPT_DATE,12/05/2026,100
+c1df5a8481fc59fb,receipt,INVOICE_RECEIPT_ID,RCP-9012,99.9
+c1df5a8481fc59fb,receipt,NAME,"Jackson, Black and White Mart",99.95
+c1df5a8481fc59fb,receipt,SUBTOTAL,$68.80,100
+c1df5a8481fc59fb,receipt,TAX,$5.50,100
+c1df5a8481fc59fb,receipt,TOTAL,$74.30,100
+c1df5a8481fc59fb,receipt,VENDOR_NAME,"Jackson, Black and White Mart",99.95
+5eeac077314fe607,receipt,INVOICE_RECEIPT_DATE,11/09/2026,99.99
+5eeac077314fe607,receipt,INVOICE_RECEIPT_ID,RCP-9013,99.26
+5eeac077314fe607,receipt,NAME,Robertson Ltd Mart,99.69
+5eeac077314fe607,receipt,SUBTOTAL,$95.71,100
+5eeac077314fe607,receipt,TAX,$7.66,100
+5eeac077314fe607,receipt,TOTAL,$103.37,100
+5eeac077314fe607,receipt,VENDOR_NAME,Robertson Ltd Mart,99.69
+c3ca3a71b5f2a474,receipt,INVOICE_RECEIPT_DATE,12/08/2026,100
+c3ca3a71b5f2a474,receipt,INVOICE_RECEIPT_ID,RCP-9014,99.68
+c3ca3a71b5f2a474,receipt,NAME,Turner-Patel Mart,99.97
+c3ca3a71b5f2a474,receipt,SUBTOTAL,$52.77,100
+c3ca3a71b5f2a474,receipt,TAX,$4.22,100
+c3ca3a71b5f2a474,receipt,TOTAL,$56.99,100
+c3ca3a71b5f2a474,receipt,VENDOR_NAME,Turner-Patel Mart,99.97
+66b3e8891064ce42,receipt,INVOICE_RECEIPT_DATE,11/14/2026,99.99
+66b3e8891064ce42,receipt,INVOICE_RECEIPT_ID,RCP-9015,99.75
+66b3e8891064ce42,receipt,NAME,Mercer Group Mart,99.9
+66b3e8891064ce42,receipt,SUBTOTAL,$103.40,100
+66b3e8891064ce42,receipt,TAX,$8.27,100
+66b3e8891064ce42,receipt,TOTAL,$111.67,99.99
+66b3e8891064ce42,receipt,VENDOR_NAME,Mercer Group Mart,99.9
+e61977d9d344ec7c,receipt,INVOICE_RECEIPT_DATE,11/23/2026,100
+e61977d9d344ec7c,receipt,INVOICE_RECEIPT_ID,RCP-9016,99.87
+e61977d9d344ec7c,receipt,NAME,James PLC Mart,99.9
+e61977d9d344ec7c,receipt,SUBTOTAL,$95.59,100
+e61977d9d344ec7c,receipt,TAX,$7.65,100
+e61977d9d344ec7c,receipt,TOTAL,$103.24,100
+e61977d9d344ec7c,receipt,VENDOR_NAME,James PLC Mart,99.9
+3d59564f85d0cf3f,receipt,INVOICE_RECEIPT_DATE,12/04/2026,100
+3d59564f85d0cf3f,receipt,INVOICE_RECEIPT_ID,RCP-9017,99.93
+3d59564f85d0cf3f,receipt,NAME,Blankenship-Martinez Mart,99.99
+3d59564f85d0cf3f,receipt,SUBTOTAL,$91.67,100
+3d59564f85d0cf3f,receipt,TAX,$7.33,100
+3d59564f85d0cf3f,receipt,TOTAL,$99.00,99.99
+3d59564f85d0cf3f,receipt,VENDOR_NAME,Blankenship-Martinez Mart,99.99
+383e2332c4e6d426,receipt,INVOICE_RECEIPT_DATE,11/12/2026,100
+383e2332c4e6d426,receipt,INVOICE_RECEIPT_ID,RCP-9018,99.78
+383e2332c4e6d426,receipt,NAME,"Ochoa, Hardin and Reed Mart",99.59
+383e2332c4e6d426,receipt,SUBTOTAL,$93.57,100
+383e2332c4e6d426,receipt,TAX,$7.49,100
+383e2332c4e6d426,receipt,TOTAL,$101.06,100
+383e2332c4e6d426,receipt,VENDOR_NAME,"Ochoa, Hardin and Reed Mart",99.59
+08a64c5356d0edb6,receipt,INVOICE_RECEIPT_DATE,11/19/2026,99.97
+08a64c5356d0edb6,receipt,INVOICE_RECEIPT_ID,RCP-9019,98.85
+08a64c5356d0edb6,receipt,NAME,Strickland-Baker Mart,99.99
+08a64c5356d0edb6,receipt,SUBTOTAL,$69.21,99.99
+08a64c5356d0edb6,receipt,TAX,$5.54,100
+08a64c5356d0edb6,receipt,TOTAL,$74.75,100
+08a64c5356d0edb6,receipt,VENDOR_NAME,Strickland-Baker Mart,99.99
+f7e7e696ab1dbf5b,receipt,INVOICE_RECEIPT_DATE,12/02/2026,99.99
+f7e7e696ab1dbf5b,receipt,INVOICE_RECEIPT_ID,RCP-9020,99.66
+f7e7e696ab1dbf5b,receipt,NAME,Morris and Villanueva Mart,99.98
+f7e7e696ab1dbf5b,receipt,SUBTOTAL,$88.78,100
+f7e7e696ab1dbf5b,receipt,TAX,$7.10,100
+f7e7e696ab1dbf5b,receipt,TOTAL,$95.88,100
+f7e7e696ab1dbf5b,receipt,VENDOR_NAME,Morris and Villanueva Mart,99.98
+90ef071fcc83724e,receipt,INVOICE_RECEIPT_DATE,11/25/2026,99.99
+90ef071fcc83724e,receipt,INVOICE_RECEIPT_ID,RCP-9021,98.22
+90ef071fcc83724e,receipt,NAME,Drake and Sons Mart,99.9
+90ef071fcc83724e,receipt,SUBTOTAL,$48.07,99.96
+90ef071fcc83724e,receipt,TAX,$3.85,99.99
+90ef071fcc83724e,receipt,TOTAL,$51.92,100
+90ef071fcc83724e,receipt,VENDOR_NAME,Drake and Sons Mart,99.9
+363051851acadfea,receipt,INVOICE_RECEIPT_DATE,11/19/2026,100
+363051851acadfea,receipt,INVOICE_RECEIPT_ID,RCP-9022,99.91
+363051851acadfea,receipt,NAME,Decker-Lawrence Mart,99.97
+363051851acadfea,receipt,SUBTOTAL,$54.29,100
+363051851acadfea,receipt,TAX,$4.34,99.99
+363051851acadfea,receipt,TOTAL,$58.63,100
+363051851acadfea,receipt,VENDOR_NAME,Decker-Lawrence Mart,99.97
