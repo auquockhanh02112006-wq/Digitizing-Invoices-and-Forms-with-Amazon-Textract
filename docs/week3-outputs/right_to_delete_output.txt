@@ -1,0 +1,97 @@
+=== Week 3 Retention Policy Audit & Right-to-Delete SOP Verification ===
+UTC Time   : 2026-12-24T14:58:32Z
+Region     : us-east-1
+Bucket     : docdigitize-550016903850-7195 | Table: Documents
+Target Key : incoming/invoice/INV_RTD_TEST.jpg
+Target ID  : 33cd14a2b23d45b5
+----------------------------------------------------------------------------------------------------------
+|                                            GetCallerIdentity                                           |
++---------+----------------------------------------------------------------------------------------------+
+|  Account|  550016903850                                                                                |
+|  Arn    |  arn:aws:sts::550016903850:assumed-role/voclabs/user5779302=24110246@student.hcmute.edu.vn   |
+|  UserId |  AROAYAD4P5KVLMHHYWOHL:user5779302=24110246@student.hcmute.edu.vn                            |
++---------+----------------------------------------------------------------------------------------------+
+
+[0/5] Auditing live Automated Retention controls (S3 Lifecycle, DynamoDB TTL/PITR, CloudWatch Logs):
+---------------------------------------------------------------
+|               GetBucketLifecycleConfiguration               |
++------------+-----------------------+------------+-----------+
+| ExpireDays |          ID           |  Prefix    |  Status   |
++------------+-----------------------+------------+-----------+
+|  30        |  expire-incoming-raw  |  incoming/ |  Enabled  |
+|  14        |  expire-csv-exports   |  exports/  |  Enabled  |
++------------+-----------------------+------------+-----------+
+-----------------------------
+|    DescribeTimeToLive     |
++-------------+-------------+
+|  Attribute  |  TTLStatus  |
++-------------+-------------+
+|  expires_at |  ENABLED    |
++-------------+-------------+
+------------------------------------------------------------------------------
+|                          DescribeContinuousBackups                         |
++----------------------------+------------------------------------+----------+
+|          Earliest          |              Latest                |  PITR    |
++----------------------------+------------------------------------+----------+
+|  2026-12-16T09:36:31+07:00 |  2026-12-24T21:53:49.701000+07:00  |  ENABLED |
++----------------------------+------------------------------------+----------+
+---------------------------------------------------------------
+|                      DescribeLogGroups                      |
++-------------------------------------------+-----------------+
+|                 LogGroup                  |  RetentionDays  |
++-------------------------------------------+-----------------+
+|  /aws/lambda/docdigitize-export-csv       |  14             |
+|  /aws/lambda/docdigitize-process-document |  14             |
++-------------------------------------------+-----------------+
+
+[1/5] Seeding synthetic test document (incoming/invoice/INV_RTD_TEST.jpg) & verifying BEFORE state (S3 + DynamoDB + Export CSV):
+  [BEFORE] DynamoDB GetItem FOUND: doc_id=33cd14a2b23d45b5, status=PROCESSED, s3_key=incoming/invoice/INV_RTD_TEST.jpg
+---------------------------------------------
+|                HeadObject                 |
++-------------+-----------------+-----------+
+| BeforeS3Key |  ContentLength  |    SSE    |
++-------------+-----------------+-----------+
+|  FOUND      |  65827          |  aws:kms  |
++-------------+-----------------+-----------+
+  [BEFORE] Export prefix=exports/2026-12-24T14-59-06Z | total_documents=67 | CSV occurrences of 33cd14a2b23d45b5=1
+
+[2/5] Executing Right-to-Delete Step 2: Deleting raw file from S3...
+delete: s3://docdigitize-550016903850-7195/incoming/invoice/INV_RTD_TEST.jpg
+[3/5] Executing Right-to-Delete Step 3: Deleting structured record from DynamoDB...
+[4/5] Executing Right-to-Delete Step 4: Purging stale exports/ & regenerating clean SSE-KMS export...
+  [AFTER] Clean export prefix=exports/2026-12-24T14-59-22Z | total_documents=66
+
+[5/5] Verifying AFTER state across S3, DynamoDB, and all 3 regenerated CSVs + writing PII-free audit log:
+  [AFTER] S3 HeadObject -> 404 NotFound (CONFIRMED DELETED)
+  [AFTER] DynamoDB GetItem -> NOT_FOUND (CONFIRMED DELETED)
+  [AFTER] exports/2026-12-24T14-59-22Z/documents.csv occurrences of 33cd14a2b23d45b5: 0
+  [AFTER] exports/2026-12-24T14-59-22Z/fields.csv occurrences of 33cd14a2b23d45b5: 0
+  [AFTER] exports/2026-12-24T14-59-22Z/line_items.csv occurrences of 33cd14a2b23d45b5: 0
+{
+  "operation": "RIGHT_TO_DELETE_SOP",
+  "doc_id": "33cd14a2b23d45b5",
+  "deleted_at_utc": "2026-12-24T14:59:32Z",
+  "executed_by": "24110246",
+  "pii_stored_in_audit": false,
+  "scope": {
+    "s3_bucket": "docdigitize-550016903850-7195",
+    "dynamodb_table": "Documents"
+  },
+  "before_verification": {
+    "s3_object_present": true,
+    "dynamodb_item_present": true,
+    "export_total_documents": 67,
+    "csv_doc_id_occurrences": 1
+  },
+  "after_verification": {
+    "s3_object_present": false,
+    "dynamodb_item_present": false,
+    "clean_export_prefix": "exports/2026-12-24T14-59-22Z",
+    "export_total_documents": 66,
+    "csv_doc_id_occurrences": 0
+  },
+  "pitr_compliance_note": "Deleted record remains CMK-encrypted inside DynamoDB PITR continuous backups until the 35-day rolling window expires or CMK Crypto-Shredding is executed. Any DR restore prior to expiration must replay DeleteItem against this suppression doc_id."
+}
+
+Saved PII-free deletion audit record to docs/week3-outputs/right_to_delete_audit.json
+=== Right-to-Delete Verification PASSED ===

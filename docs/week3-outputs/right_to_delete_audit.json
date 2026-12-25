@@ -1,0 +1,25 @@
+{
+  "operation": "RIGHT_TO_DELETE_SOP",
+  "doc_id": "33cd14a2b23d45b5",
+  "deleted_at_utc": "2026-12-24T14:59:32Z",
+  "executed_by": "24110246",
+  "pii_stored_in_audit": false,
+  "scope": {
+    "s3_bucket": "docdigitize-550016903850-7195",
+    "dynamodb_table": "Documents"
+  },
+  "before_verification": {
+    "s3_object_present": true,
+    "dynamodb_item_present": true,
+    "export_total_documents": 67,
+    "csv_doc_id_occurrences": 1
+  },
+  "after_verification": {
+    "s3_object_present": false,
+    "dynamodb_item_present": false,
+    "clean_export_prefix": "exports/2026-12-24T14-59-22Z",
+    "export_total_documents": 66,
+    "csv_doc_id_occurrences": 0
+  },
+  "pitr_compliance_note": "Deleted record remains CMK-encrypted inside DynamoDB PITR continuous backups until the 35-day rolling window expires or CMK Crypto-Shredding is executed. Any DR restore prior to expiration must replay DeleteItem against this suppression doc_id."
+}
