@@ -59,6 +59,8 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 │   ├── test_security.sh                 # Kiểm chứng đủ 4 lớp Deny S3 Bucket Policy + 1 ca chuẩn
 │   ├── test_week2_flows.sh              # Kiểm thử 3 luồng invoice/receipt/form + tải 4 file export
 │   ├── upload_samples.sh                # Upload hàng loạt 66 tài liệu với header SSE-KMS
+│   ├── verify_week3_batch.sh            # Kiểm chứng CloudWatch Dashboard/Alarms + Batch 66 + Export CSV
+│   ├── test_right_to_delete.sh          # Audit Retention & thực thi 5 bước Right-to-Delete SOP
 │   ├── dr_drill.sh                      # Diễn tập DR PITR tự động đo RPO/RTO + SHA-256
 │   ├── cleanup.sh                       # Dọn dẹp tài nguyên sạch theo đúng thứ tự phụ thuộc
 │   ├── key-policy.json                  # KMS Key Policy cho root + LabRole (có CreateGrant)
@@ -69,7 +71,8 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 ├── eval/
 │   ├── generate_samples.py              # Sinh 66 mẫu tiếng Anh (3 loại x 22) + Ground Truth
 │   ├── ground_truth/                    # 66 file JSON đáp án chuẩn
-│   └── evaluate.py                      # Đánh giá Per-Field Precision/Recall/F1 & Catch Rate
+│   ├── evaluate.py                      # Đánh giá Per-Field Precision/Recall/F1, Catch Rate & error_cases.json
+│   └── results/                         # Kết quả đánh giá 66 mẫu (per_field_metrics.csv, summary, error_cases)
 ├── samples/                             # 66 ảnh chứng từ mẫu (invoice/, receipt/, form/)
 ├── tests/                               # Unit tests tự động (pytest — 12/12 PASS)
 └── docs/
@@ -77,7 +80,12 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
     ├── weekly-report.md                 # Nguồn Markdown cho Báo cáo Tuần 1
     ├── Baocao_Tuan2.pdf                 # Báo cáo Tuần 2
     ├── Baocao_Tuan2.md                  # Nguồn Markdown cho Báo cáo Tuần 2
-    ├── week2-outputs/                   # Kết quả xuất ra của Tuần 2 (documents/fields/line_items.csv, summary JSON, logs)
+    ├── Baocao_Tuan3.pdf                 # Báo cáo Tuần 3
+    ├── Baocao_Tuan3.md                  # Nguồn Markdown cho Báo cáo Tuần 3
+    ├── dr-drill-log.txt                 # Nhật ký timestamp UTC thực đo DR Drill PITR
+    ├── dr-drill-report.md               # Biên bản diễn tập DR PITR (SHA-256, RPO/RTO)
+    ├── week2-outputs/                   # Kết quả xuất ra của Tuần 2 (6 mẫu, logs)
+    ├── week3-outputs/                   # Kết quả xuất ra của Tuần 3 (Batch 66, CloudWatch, Eval, Right-to-Delete, DR)
     ├── architecture.png                 # Sơ đồ kiến trúc hệ thống
     ├── render_architecture.py           # Script xuất sơ đồ kiến trúc
     ├── retention-deletion.md            # Chính sách Retention, Right-to-Delete & Crypto-shredding
@@ -85,7 +93,8 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
     └── screenshots/
         ├── README.md                    # Danh mục ảnh minh chứng theo từng tuần
         ├── week1/                       # Ảnh minh chứng Tuần 1 (5 ảnh AWS)
-        └── week2/                       # Ảnh minh chứng Tuần 2 (9 ảnh AWS)
+        ├── week2/                       # Ảnh minh chứng Tuần 2 (9 ảnh AWS)
+        └── week3/                       # Ảnh minh chứng Tuần 3 (8 ảnh AWS)
 ```
 
 ---
@@ -98,7 +107,7 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 | **Tuần 2** | Deploy 2 Lambda + S3 Trigger `incoming/` + Logs 14d | PASS — `docdigitize-process-document` & `docdigitize-export-csv` (`Python 3.12`, `LabRole`), trigger `DocDigitizeIncomingTrigger` (`Prefix: incoming/`) | [01a-lambda-functions-list.png](docs/screenshots/week2/01a-lambda-functions-list.png), [01b-lambda-s3-trigger.png](docs/screenshots/week2/01b-lambda-s3-trigger.png) |
 | **Tuần 2** | Kiểm chứng S3 Bucket Policy 4 lớp (`test_security.sh`) | PASS 4/4 lớp `Deny` (`AccessDenied` từ resource-based policy: Non-TLS HTTP, không header SSE, `AES256`, sai CMK `docdigitize-ddb`) + ca chuẩn `aws:kms` (`BucketKey=True`) | [02-s3-4layer-security-test.png](docs/screenshots/week2/02-s3-4layer-security-test.png), [security_test_output.txt](docs/week2-outputs/security_test_output.txt) |
 | **Tuần 2** | 3 luồng `invoice` / `receipt` / `form` + Quality Gate + Export + SNS | PASS — 6 mẫu đại diện (`2 PROCESSED`, `4 NEEDS_REVIEW`); bắt cả lỗi `LineItem < 82%` trên `RCP_021.jpg` và `Arithmetic mismatch` trên `INV_021.jpg`; xuất đủ 4 file CSV/JSON (`SSE-KMS`) và nhận đủ 3 email SNS thật | [Baocao_Tuan2.pdf](docs/Baocao_Tuan2.pdf), [docs/week2-outputs/](docs/week2-outputs/), [docs/screenshots/week2/](docs/screenshots/week2/) |
-| **Tuần 3** | Batch 66 mẫu, CloudWatch Dashboard/Alarms, Eval F1 & DR Drill PITR | Dự kiến triển khai ở Tuần 3 | [docs/worklog/week3.md](docs/worklog/week3.md) |
+| **Tuần 3** | Batch 66 mẫu, CloudWatch Metric Math + 2 Alarms, Eval F1, Right-to-Delete & DR Drill PITR | PASS — 66/66 (`35 PROCESSED`, `31 NEEDS_REVIEW`, `0 FAILED`, `46.97%`); Alarm `HighManualReviewRate` chuyển `ALARM` (`45.31% > 35%`, gửi email SNS); Macro **P=0.9669 / R=0.9646 / F1=0.9658**, **Error Catch Rate=84.62%**; Right-to-Delete sạch `0` vết trên S3/DDB/CSV; DR PITR khớp **100% SHA-256** (`Actual RPO=289.64s`, `Actual RTO=264s`, cutover 2 Lambda) | [Baocao_Tuan3.pdf](docs/Baocao_Tuan3.pdf), [dr-drill-report.md](docs/dr-drill-report.md), [eval/results/](eval/results/), [docs/week3-outputs/](docs/week3-outputs/), [docs/screenshots/week3/](docs/screenshots/week3/) |
 | **Tuần 4** | Reproducibility, Báo cáo cuối kỳ, Video Demo & Cleanup | Dự kiến triển khai ở Tuần 4 | [docs/worklog/week4.md](docs/worklog/week4.md) |
 
 ---
