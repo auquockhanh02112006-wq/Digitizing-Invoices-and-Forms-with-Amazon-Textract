@@ -1,13 +1,12 @@
-# Weekly Worklog — Tuần 4 (Cá nhân / Solo — Kế hoạch dự kiến)
+# Weekly Worklog — Tuần 4 (Cá nhân / Solo — Hoàn tất trước 01/01/2027)
 
 - **Sinh viên thực hiện:** Âu Quốc Khánh — **MSSV:** `24110246` — **Email:** `24110246@student.hcmute.edu.vn`
-- **Mục tiêu Tuần 4:** Kiểm thử khả năng tái lập hạ tầng (Reproducibility), tổng hợp chi phí thực tế, hoàn thiện báo cáo cuối kỳ, quay Video Demo <= 10 phút, luyện vấn đáp và dọn dẹp sạch tài nguyên.
+- **Mục tiêu Tuần 4:** Kiểm thử khả năng tái lập hạ tầng (Reproducibility) & đối chiếu nhất quán số liệu (`13/18` trường `F1=1.0000`), tổng hợp chi phí thực tế, hoàn thiện báo cáo cuối kỳ, quay Video Demo <= 10 phút, luyện vấn đáp và dọn dẹp sạch tài nguyên — chia đều 3 ngày làm việc **`29/12`, `30/12`, `31/12`** (hoàn tất trước `01/01`).
 
-| STT | Hạng mục công việc dự kiến | Chi tiết dự kiến | Trạng thái | Thời lượng dự kiến |
-| :-: | :--- | :--- | :---: | :---: |
-| 1 | Reproducibility & End-to-End Verification | Kiểm thử dựng lại toàn bộ hạ tầng từ bộ script `infra/01` -> `06` và chạy bộ unit test `pytest`. | [ ] Dự kiến | 2.0h |
-| 2 | Hoàn thiện Báo cáo cuối kỳ & Minh chứng | Tổng hợp số liệu đánh giá, nhật ký DR Drill, chi phí thực tế trên Learner Lab và hoàn thiện báo cáo tổng kết. | [ ] Dự kiến | 3.0h |
-| 3 | Quay Video Demo (<= 10 phút) & Ôn Vấn đáp | Quay video trình diễn end-to-end và ôn tập phản biện kỹ thuật. | [ ] Dự kiến | 2.5h |
-| 4 | Dọn dẹp tài nguyên & Crypto-Shredding | Chạy `bash infra/cleanup.sh` (và `--delete-kms` sau buổi bảo vệ) để giải phóng sạch tài nguyên. | [ ] Dự kiến | 1.0h |
+| STT | Ngày | Hạng mục công việc | Chi tiết thực hiện | Trạng thái | Thời lượng |
+| :-: | :-: | :--- | :--- | :---: | :---: |
+| 1 | 29/12 | Chuẩn hóa Reproducibility & Kiểm thử nhất quán cục bộ | Cập nhật runbook đầy đủ Tuần 1–4 trong `README.md`, bổ sung `wait table-not-exists` trong `infra/cleanup.sh`, đính chính `13/18` trường `F1=1.0000` khớp `eval/results/per_field_metrics.csv`, xây dựng `infra/verify_reproducibility.sh` + unit test kiểm chứng nhất quán (`17/17` bash syntax PASS, `13/13` pytest PASS) và lưu log `docs/week4-outputs/reproducibility_output.txt`. | [x] Hoàn thành | 2.5h |
+| 2 | 30/12 | Tái lập Live AWS, Phân tích Chi phí thực tế & Báo cáo Cuối kỳ | Chạy `bash infra/verify_reproducibility.sh --live --clean-first` trên AWS Learner Lab (lưu log + ảnh Console tái lập), thu thập chi phí thực tế Learner Lab & ước tính `us-east-1`, tổng hợp đầy đủ Tuần 1–4 (`13/18` trường `F1=1.0000`, DR PITR, Right-to-Delete, chi phí, khai báo AI) vào Báo cáo cuối kỳ (MD + PDF < 5 MB). | [ ] Dự kiến | 3.0h |
+| 3 | 31/12 | Quay Video Demo, Cleanup (Crypto-Shredding) & Chốt nộp trước 01/01 | Quay Video Demo (<= 10 phút) theo kịch bản trên hệ thống AWS đang chạy, chạy `bash infra/cleanup.sh` (và `--delete-kms` nếu không cần giữ đến buổi bảo vệ) kèm ảnh Console sạch tài nguyên, chốt worklog & nộp trước `01/01`. | [ ] Dự kiến | 3.0h |
 
-- **Tổng thời lượng dự kiến Tuần 4:** **8.5 giờ** *(>= 8.0 giờ/tuần)*
+- **Tổng thời lượng dự kiến Tuần 4:** **8.5 giờ** *(chia đều 3 ngày: `2.5h + 3.0h + 3.0h`, >= 8.0 giờ/tuần)*

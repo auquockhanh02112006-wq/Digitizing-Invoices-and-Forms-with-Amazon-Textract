@@ -24,8 +24,14 @@ if [ -n "${BUCKET:-}" ]; then
   aws s3api delete-bucket --bucket "$BUCKET" 2>/dev/null || true
 fi
 
-aws dynamodb delete-table --table-name "$TABLE" 2>/dev/null || true
-aws dynamodb delete-table --table-name "${TABLE}-restored" 2>/dev/null || true
+if aws dynamodb delete-table --table-name "$TABLE" >/dev/null 2>&1; then
+  echo "  Waiting for DynamoDB table '${TABLE}' to finish deleting..."
+  aws dynamodb wait table-not-exists --table-name "$TABLE" 2>/dev/null || true
+fi
+if aws dynamodb delete-table --table-name "${TABLE}-restored" >/dev/null 2>&1; then
+  echo "  Waiting for DynamoDB table '${TABLE}-restored' to finish deleting..."
+  aws dynamodb wait table-not-exists --table-name "${TABLE}-restored" 2>/dev/null || true
+fi
 
 aws cloudwatch delete-alarms --alarm-names "${PROJECT}-FailedDocuments" "${PROJECT}-HighManualReviewRate" 2>/dev/null || true
 aws cloudwatch delete-dashboards --dashboard-names "${PROJECT}-Dashboard" 2>/dev/null || true

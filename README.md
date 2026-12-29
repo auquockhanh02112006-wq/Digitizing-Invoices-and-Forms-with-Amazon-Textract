@@ -62,6 +62,7 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 │   ├── verify_week3_batch.sh            # Kiểm chứng CloudWatch Dashboard/Alarms + Batch 66 + Export CSV
 │   ├── test_right_to_delete.sh          # Audit Retention & thực thi 5 bước Right-to-Delete SOP
 │   ├── dr_drill.sh                      # Diễn tập DR PITR tự động đo RPO/RTO + SHA-256
+│   ├── verify_reproducibility.sh        # Kiểm thử tái lập hạ tầng & nhất quán báo cáo (Tuần 4)
 │   ├── cleanup.sh                       # Dọn dẹp tài nguyên sạch theo đúng thứ tự phụ thuộc
 │   ├── key-policy.json                  # KMS Key Policy cho root + LabRole (có CreateGrant)
 │   └── bucket-policy.json               # S3 Bucket Policy 4 lớp
@@ -74,7 +75,7 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 │   ├── evaluate.py                      # Đánh giá Per-Field Precision/Recall/F1, Catch Rate & error_cases.json
 │   └── results/                         # Kết quả đánh giá 66 mẫu (per_field_metrics.csv, summary, error_cases)
 ├── samples/                             # 66 ảnh chứng từ mẫu (invoice/, receipt/, form/)
-├── tests/                               # Unit tests tự động (pytest — 12/12 PASS)
+├── tests/                               # Unit tests tự động (pytest — 13/13 PASS)
 └── docs/
     ├── Baocao_Tuan1.pdf                 # Báo cáo Tuần 1
     ├── weekly-report.md                 # Nguồn Markdown cho Báo cáo Tuần 1
@@ -86,6 +87,7 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
     ├── dr-drill-report.md               # Biên bản diễn tập DR PITR (SHA-256, RPO/RTO)
     ├── week2-outputs/                   # Kết quả xuất ra của Tuần 2 (6 mẫu, logs)
     ├── week3-outputs/                   # Kết quả xuất ra của Tuần 3 (Batch 66, CloudWatch, Eval, Right-to-Delete, DR)
+    ├── week4-outputs/                   # Kết quả kiểm thử tái lập, chi phí & dọn dẹp Tuần 4
     ├── architecture.png                 # Sơ đồ kiến trúc hệ thống
     ├── render_architecture.py           # Script xuất sơ đồ kiến trúc
     ├── retention-deletion.md            # Chính sách Retention, Right-to-Delete & Crypto-shredding
@@ -99,7 +101,7 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 
 ---
 
-## 4. Tiến độ & Kết quả Thực nghiệm đến Tuần 2 (`550016903850` / `us-east-1`)
+## 4. Tiến độ & Kết quả Thực nghiệm (Account `550016903850` / `us-east-1`)
 
 | Tuần | Hạng mục kiểm chứng | Kết quả thực đo | Minh chứng |
 | :-: | :--- | :--- | :--- |
@@ -108,16 +110,17 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 | **Tuần 2** | Kiểm chứng S3 Bucket Policy 4 lớp (`test_security.sh`) | PASS 4/4 lớp `Deny` (`AccessDenied` từ resource-based policy: Non-TLS HTTP, không header SSE, `AES256`, sai CMK `docdigitize-ddb`) + ca chuẩn `aws:kms` (`BucketKey=True`) | [02-s3-4layer-security-test.png](docs/screenshots/week2/02-s3-4layer-security-test.png), [security_test_output.txt](docs/week2-outputs/security_test_output.txt) |
 | **Tuần 2** | 3 luồng `invoice` / `receipt` / `form` + Quality Gate + Export + SNS | PASS — 6 mẫu đại diện (`2 PROCESSED`, `4 NEEDS_REVIEW`); bắt cả lỗi `LineItem < 82%` trên `RCP_021.jpg` và `Arithmetic mismatch` trên `INV_021.jpg`; xuất đủ 4 file CSV/JSON (`SSE-KMS`) và nhận đủ 3 email SNS thật | [Baocao_Tuan2.pdf](docs/Baocao_Tuan2.pdf), [docs/week2-outputs/](docs/week2-outputs/), [docs/screenshots/week2/](docs/screenshots/week2/) |
 | **Tuần 3** | Batch 66 mẫu, CloudWatch Metric Math + 2 Alarms, Eval F1, Right-to-Delete & DR Drill PITR | PASS — 66/66 (`35 PROCESSED`, `31 NEEDS_REVIEW`, `0 FAILED`, `46.97%`); Alarm `HighManualReviewRate` chuyển `ALARM` (`45.31% > 35%`, gửi email SNS); Macro **P=0.9669 / R=0.9646 / F1=0.9658**, **Error Catch Rate=84.62%**; Right-to-Delete sạch `0` vết trên S3/DDB/CSV; DR PITR khớp **100% SHA-256** (`Actual RPO=289.64s`, `Actual RTO=264s`, cutover 2 Lambda) | [Baocao_Tuan3.pdf](docs/Baocao_Tuan3.pdf), [dr-drill-report.md](docs/dr-drill-report.md), [eval/results/](eval/results/), [docs/week3-outputs/](docs/week3-outputs/), [docs/screenshots/week3/](docs/screenshots/week3/) |
-| **Tuần 4** | Reproducibility, Báo cáo cuối kỳ, Video Demo & Cleanup | Dự kiến triển khai ở Tuần 4 | [docs/worklog/week4.md](docs/worklog/week4.md) |
+| **Tuần 4** | Reproducibility, Báo cáo cuối kỳ, Video Demo & Cleanup | Đang triển khai (29/12–31/12) — PASS kiểm thử tái lập cục bộ (`17/17` bash syntax, `13/13` pytest, khớp `13/18` trường `F1=1.0000`); tiếp tục tái lập Live AWS, Báo cáo cuối kỳ, Video Demo & Cleanup | [docs/worklog/week4.md](docs/worklog/week4.md), [reproducibility_output.txt](docs/week4-outputs/reproducibility_output.txt) |
 
 ---
 
-## 5. Runbook Triển khai nhanh (Tuần 1 & Tuần 2)
+## 5. Runbook Triển khai & Tái lập End-to-End (Tuần 1 → Tuần 4)
 
 ```bash
-# Bước 0: Cài thư viện & chạy unit test cục bộ
+# Bước 0: Cài thư viện & kiểm thử cục bộ (syntax + unit test + nhất quán kết quả đánh giá)
 python -m pip install -r requirements.txt
 pytest -v
+bash infra/verify_reproducibility.sh
 
 # Bước 1: Dựng hạ tầng nền & kiểm chứng Tuần 1 (AWS Academy Learner Lab - us-east-1)
 bash infra/00_smoke_test.sh
@@ -131,6 +134,19 @@ bash infra/verify_week1_infra.sh
 bash infra/05_lambda.sh
 bash infra/test_security.sh
 bash infra/test_week2_flows.sh
+
+# Bước 3: Giám sát CloudWatch, Batch 66 mẫu, Đánh giá F1, Right-to-Delete & DR Drill (Tuần 3)
+bash infra/06_cloudwatch.sh
+bash infra/upload_samples.sh
+bash infra/verify_week3_batch.sh
+python eval/evaluate.py --table Documents --region us-east-1 --gt eval/ground_truth --out eval/results/per_field_metrics.csv
+bash infra/test_right_to_delete.sh
+PITR_WAIT_SECONDS=360 bash infra/dr_drill.sh
+
+# Bước 4: Kiểm thử tái lập sạch (Reproducibility) & Dọn dẹp tài nguyên / Crypto-Shredding (Tuần 4)
+bash infra/verify_reproducibility.sh --live --clean-first
+bash infra/cleanup.sh                # Dọn tài nguyên, giữ 2 khóa CMK nếu còn demo/bảo vệ
+bash infra/cleanup.sh --delete-kms   # Đặt lịch hủy 2 khóa CMK sau 7 ngày (Crypto-Shredding)
 ```
 
 ---

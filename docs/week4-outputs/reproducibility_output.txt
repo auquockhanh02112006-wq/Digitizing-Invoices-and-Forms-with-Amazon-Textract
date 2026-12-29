@@ -1,0 +1,43 @@
+=== Week 4 Reproducibility & Consistency Verification ===
+UTC Time : 2026-12-29T16:44:12Z
+Mode     : OFFLINE LOCAL
+
+[1/3] Checking Bash syntax (bash -n) across all infra/*.sh scripts...
+PASS: 17/17 Bash scripts passed syntax check.
+
+[2/3] Running local unit test suite (pytest -v)...
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Khanh\Desktop\Nam3-HK2\Cloud\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Khanh\Desktop\Nam3-HK2\Cloud
+plugins: Faker-40.69.0, anyio-4.16.0, platformdirs-4.16.0
+collecting ... collected 13 items
+
+tests/test_e2e_66_docs.py::test_full_66_doc_pipeline_export_checksum_and_eval PASSED [  7%]
+tests/test_e2e_66_docs.py::test_lambda_zip_packaging PASSED              [ 15%]
+tests/test_evaluate.py::test_normalization_handles_currency_abbreviations_and_dates PASSED [ 23%]
+tests/test_evaluate.py::test_evaluate_predictions_counts_fp_fn_and_gate_matrix PASSED [ 30%]
+tests/test_evaluate.py::test_generated_66_samples_and_ground_truth_integrity PASSED [ 38%]
+tests/test_evaluate.py::test_week3_eval_results_consistency PASSED       [ 46%]
+tests/test_export_csv.py::test_export_csv_enforces_kms_and_computes_quality_summary PASSED [ 53%]
+tests/test_process_document.py::test_compute_doc_id_is_idempotent PASSED [ 61%]
+tests/test_process_document.py::test_parse_expense_deduplicates_highest_confidence_and_extracts_items PASSED [ 69%]
+tests/test_process_document.py::test_parse_forms_extracts_kv_checkbox_and_table PASSED [ 76%]
+tests/test_process_document.py::test_quality_gate_3_tiers PASSED         [ 84%]
+tests/test_process_document.py::test_handler_skips_exports_and_writes_decimal_only_and_alerts_on_review PASSED [ 92%]
+tests/test_process_document.py::test_handler_marks_failed_on_textract_exception PASSED [100%]
+
+============================= 13 passed in 3.68s ==============================
+
+[3/3] Auditing eval/results/ consistency (per_field_metrics.csv vs evaluation_summary.json vs error_cases.json)...
+PASS: 13/18 fields achieved F1 = 1.0000.
+  Fields < 1.0000:
+    - form/Department: P=0.6364 R=0.6364 F1=0.6364
+    - invoice/SUBTOTAL: P=0.9545 R=0.9545 F1=0.9545
+    - invoice/TOTAL: P=0.9545 R=0.9545 F1=0.9545
+    - invoice/VENDOR_NAME: P=0.9048 R=0.8636 F1=0.8837
+    - receipt/VENDOR_NAME: P=0.9545 R=0.9545 F1=0.9545
+  Macro Avg: P=0.9669 | R=0.9646 | F1=0.9658
+  Error Catch Rate: 84.62% (11/13 caught, 2 missed)
+
+=== Offline Reproducibility Checks PASSED (run with --live to verify AWS rebuild & E2E) ===

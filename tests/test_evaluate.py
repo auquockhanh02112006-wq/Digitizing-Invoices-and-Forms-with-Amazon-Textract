@@ -1,5 +1,6 @@
 """Unit tests for eval/evaluate.py and generated 66-document dataset."""
 
+import csv
 import glob
 import importlib.util
 import json
@@ -114,3 +115,33 @@ def test_generated_66_samples_and_ground_truth_integrity():
     assert len(layouts["invoice"]) == 3
     assert len(layouts["receipt"]) == 2
     assert len(layouts["form"]) == 2
+
+
+def test_week3_eval_results_consistency():
+    """Verify committed eval/results CSV & JSON artifacts agree on 13/18 perfect fields and macro metrics."""
+    results_dir = ROOT / "eval" / "results"
+    csv_path = results_dir / "per_field_metrics.csv"
+    summary_path = results_dir / "evaluation_summary.json"
+    errors_path = results_dir / "error_cases.json"
+
+    with csv_path.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+
+    field_rows = [r for r in rows if r["doc_type"] != "MACRO_AVG"]
+    macro_rows = [r for r in rows if r["doc_type"] == "MACRO_AVG"]
+    assert len(field_rows) == 18
+    assert len(macro_rows) == 1
+
+    perfect_fields = [r for r in field_rows if float(r["f1"]) == 1.0]
+    assert len(perfect_fields) == 13
+
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    errors = json.loads(errors_path.read_text(encoding="utf-8"))
+
+    assert summary["total_documents_evaluated"] == 66
+    assert summary["macro_avg"]["precision"] == float(macro_rows[0]["precision"])
+    assert summary["macro_avg"]["recall"] == float(macro_rows[0]["recall"])
+    assert summary["macro_avg"]["f1"] == float(macro_rows[0]["f1"])
+    assert summary["error_document_count"] == len(errors) == 13
+    assert sum(1 for e in errors if e["caught_by_quality_gate"]) == summary["quality_gate_matrix"]["error_and_flagged"] == 11
+    assert sum(1 for e in errors if not e["caught_by_quality_gate"]) == summary["quality_gate_matrix"]["error_not_flagged"] == 2
