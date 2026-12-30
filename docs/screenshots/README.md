@@ -32,3 +32,10 @@ Các ảnh chụp màn hình AWS Console và Terminal trong thư mục này đư
 - `week3/06-dynamodb-dr-restored.png` — DynamoDB Console danh sách bảng (`December 24, 2026, 22:14 UTC+07:00`) hiển thị 2 bảng `Documents` và `Documents-restored` đều ở trạng thái `Active` (có GSI `1`).
 - `week3/07-lambda-cutover-restored-table.png` — Lambda Console hàm `docdigitize-process-document` (`Last updated 12/24/2026, 10:15:17 PM GMT+7`) với biến môi trường `TABLE_NAME = Documents-restored` sau DR cutover.
 - `week3/08-s3-exports-after-rtd-and-dr.png` — S3 Console thư mục `exports/` hiển thị 2 thư mục sạch sau Right-to-Delete (`2026-12-24T14-59-22Z/`) và sau DR Cutover (`2026-12-24T15-10-57Z/`), không còn bản export cũ chứa bản ghi đã xóa.
+
+## Tuần 4 — Tái lập hạ tầng (Reproducibility), Chi phí thực tế & Dọn dẹp (`docs/screenshots/week4/`)
+
+- `week4/01-reproducibility-live-terminal.png` — Kết quả chạy `infra/verify_reproducibility.sh --live --clean-first` (`Account 550016903850`, `us-east-1`, `2026-12-30`): PASS `4/4` lớp Deny S3 trên bucket mới `docdigitize-550016903850-1518`, E2E smoke test `INV_001.jpg` (`PROCESSED`), export `SSE=aws:kms` (`BucketKey=True`), CloudWatch sẵn sàng (`total 295s`).
+- `week4/02-s3-rebuilt-bucket.png` — S3 Console (`Account 5500-1690-3850`, `us-east-1`) xác nhận bucket mới `docdigitize-550016903850-1518` tạo lúc `December 30, 2026, 21:39:35 (UTC+07:00)`.
+- `week4/03-dynamodb-rebuilt-item.png` — DynamoDB Console bảng `Documents` (`Account 5500-1690-3850`, `us-east-1`) hiển thị bản ghi `doc_id: 467708ec7fce2d03` (`incoming/invoice/INV_001.jpg`, `PROCESSED`, `avg_confidence=99.98`, `min_confidence=99.83`, `processed_at: 2026-12-30T14:41:51Z`).
+- `week4/04-learner-lab-cost.png` — AWS Academy Learner Lab ngày `30/12/2026` xác nhận chi phí thực tế suốt 4 tuần là `Used $5.9 of $50` (`11.8%`) kèm tab `Subscription confirmed`.
