@@ -1,0 +1,19 @@
+=== Cleaning up DocDigitize-Textract resources (UTC: 2026-12-31T16:33:27Z) ===
+{
+    "StatusCode": 204
+}
+{
+    "StatusCode": 204
+}
+delete: s3://docdigitize-550016903850-1518/exports/2026-12-31T16-19-02Z/line_items.csv
+delete: s3://docdigitize-550016903850-1518/exports/2026-12-31T16-19-02Z/quality_summary.json
+delete: s3://docdigitize-550016903850-1518/incoming/form/FRM_001.png
+delete: s3://docdigitize-550016903850-1518/incoming/invoice/INV_001.jpg
+delete: s3://docdigitize-550016903850-1518/incoming/invoice/INV_021.jpg
+delete: s3://docdigitize-550016903850-1518/exports/2026-12-31T16-19-02Z/documents.csv
+delete: s3://docdigitize-550016903850-1518/exports/2026-12-31T16-19-02Z/fields.csv
+  Waiting for DynamoDB table 'Documents' to finish deleting...
+Scheduling 7-day KMS key deletion (Crypto-Shredding)...
+  Scheduled deletion for alias/docdigitize-s3 (d273d5e8-fac9-4761-8bb5-60435d4faaa7) in 7 days.
+  Scheduled deletion for alias/docdigitize-ddb (6099188f-33d5-4912-bf31-9cb2ea7ddc83) in 7 days.
+=== Cleanup complete! ===

@@ -83,13 +83,14 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
     ├── Baocao_Tuan2.md                  # Nguồn Markdown Báo cáo Tuần 2
     ├── Baocao_Tuan3.pdf                 # Báo cáo Tuần 3
     ├── Baocao_Tuan3.md                  # Nguồn Markdown Báo cáo Tuần 3
+    ├── Baocao_Tuan4.pdf                 # Báo cáo Tuần 4
     ├── Baocao_Tuan4.md                  # Nguồn Markdown Báo cáo Tuần 4
-    ├── cost-analysis.md                 # Thống kê chi phí thực tế Learner Lab và ước tính us-east-1
+    ├── cost-analysis.md                 # Thống kê chi phí thực tế AWS ($6.06 Billing / $6.10 Lab) và ước tính us-east-1
     ├── dr-drill-log.txt                 # Log thực đo diễn tập DR PITR (UTC)
     ├── dr-drill-report.md               # Biên bản diễn tập DR PITR
     ├── week2-outputs/                   # Kết quả kiểm thử Tuần 2 (6 mẫu và logs)
     ├── week3-outputs/                   # Kết quả Tuần 3 (Batch 66, CloudWatch, Eval, Right-to-Delete, DR)
-    ├── week4-outputs/                   # Log kiểm thử tái lập hạ tầng Tuần 4
+    ├── week4-outputs/                   # Log tái lập hạ tầng (295s) và dọn dẹp tài nguyên (--delete-kms) Tuần 4
     ├── architecture.png                 # Sơ đồ kiến trúc hệ thống
     ├── render_architecture.py           # Script vẽ sơ đồ kiến trúc
     ├── retention-deletion.md            # Chính sách lưu trữ, Right-to-Delete và Crypto-shredding
@@ -99,7 +100,7 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
         ├── week1/                       # Ảnh minh chứng Tuần 1 (5 ảnh)
         ├── week2/                       # Ảnh minh chứng Tuần 2 (9 ảnh)
         ├── week3/                       # Ảnh minh chứng Tuần 3 (8 ảnh)
-        └── week4/                       # Ảnh minh chứng Tuần 4 (Reproducibility, Chi phí, Cleanup)
+        └── week4/                       # Ảnh minh chứng Tuần 4 (9 ảnh: Reproducibility, Billing/Cost, Cleanup)
 ```
 
 ---
@@ -113,7 +114,7 @@ Digitizing-Invoices-and-Forms-with-Amazon-Textract/
 | **Tuần 2** | Kiểm thử S3 Bucket Policy 4 lớp (`test_security.sh`) | Đạt 4/4 lớp `Deny` (`AccessDenied` với Non-TLS HTTP, thiếu header SSE, `AES256`, sai khóa `docdigitize-ddb`) và ca hợp lệ `aws:kms` (`BucketKey=True`) | [02-s3-4layer-security-test.png](docs/screenshots/week2/02-s3-4layer-security-test.png), [security_test_output.txt](docs/week2-outputs/security_test_output.txt) |
 | **Tuần 2** | 3 luồng `invoice` / `receipt` / `form` + Quality Gate + Export + SNS | Đạt — 6 mẫu thử (`2 PROCESSED`, `4 NEEDS_REVIEW`), bắt được lỗi `LineItem < 82%` trên `RCP_021.jpg` và sai cộng tiền trên `INV_021.jpg`; xuất đủ 4 file CSV/JSON (`SSE-KMS`) và nhận đủ 3 email SNS | [Baocao_Tuan2.pdf](docs/Baocao_Tuan2.pdf), [docs/week2-outputs/](docs/week2-outputs/), [docs/screenshots/week2/](docs/screenshots/week2/) |
 | **Tuần 3** | Batch 66 mẫu, CloudWatch Metric Math + 2 Alarms, Eval F1, Right-to-Delete & DR PITR | Đạt — 66/66 (`35 PROCESSED`, `31 NEEDS_REVIEW`, `0 FAILED`, `46.97%`); Alarm `HighManualReviewRate` kích hoạt ở `45.3125% > 35%` và gửi SNS; Macro `P=0.9669 / R=0.9646 / F1=0.9658` (`13/18` trường `F1=1.0000`), Error Catch Rate `84.62%` (`11/13`); Right-to-Delete sạch trên S3/DDB/CSV; DR PITR khớp 100% SHA-256 (`RPO=289.64s`, `RTO=264s`, cutover 2 Lambda) | [Baocao_Tuan3.pdf](docs/Baocao_Tuan3.pdf), [dr-drill-report.md](docs/dr-drill-report.md), [eval/results/](eval/results/), [docs/week3-outputs/](docs/week3-outputs/), [docs/screenshots/week3/](docs/screenshots/week3/) |
-| **Tuần 4** | Tái lập hạ tầng, Chi phí thực tế, Báo cáo Tuần 4, Video Demo & Cleanup | Đang thực hiện (`29/12–31/12`) — Đạt kiểm thử cục bộ (`17/17` bash syntax, `13/13` pytest, khớp `13/18` trường `F1=1.0000`) và tái lập sạch Live AWS (`295s`, bucket `docdigitize-550016903850-1518`, 4/4 Deny S3, `INV_001.jpg` `PROCESSED`); chi phí thực tế `$5.90 / $50.00` (`11.8%`); ngày `31/12` quay Video Demo, dọn tài nguyên và chốt báo cáo | [Baocao_Tuan4.md](docs/Baocao_Tuan4.md), [cost-analysis.md](docs/cost-analysis.md), [reproducibility_output.txt](docs/week4-outputs/reproducibility_output.txt), [docs/screenshots/week4/](docs/screenshots/week4/) |
+| **Tuần 4** | Tái lập hạ tầng, Chi phí thực tế, Video Demo, Cleanup (`--delete-kms`) & Báo cáo Tuần 4 | Đạt (`29/12–31/12`) — Cục bộ `17/17` bash syntax, `13/13` pytest, khớp `13/18` trường `F1=1.0000`; tái lập sạch Live AWS `295s` (bucket `1518`, 4/4 Deny S3, `INV_001.jpg` `PROCESSED`); chi phí thực tế `$6.06` Billing Home (`$6.10 / $50` Learner Lab); quay xong [Video Demo](https://drive.google.com/drive/folders/1B9_RRdyO0CrK228_uti6uySIMvZTHI_6?usp=sharing); dọn sạch `0` S3 bucket, `0` bảng DynamoDB, `0` Lambda và 2 khóa KMS `Pending deletion` (7 ngày) | [Baocao_Tuan4.pdf](docs/Baocao_Tuan4.pdf), [cost-analysis.md](docs/cost-analysis.md), [reproducibility_output.txt](docs/week4-outputs/reproducibility_output.txt), [cleanup_output.txt](docs/week4-outputs/cleanup_output.txt), [docs/screenshots/week4/](docs/screenshots/week4/) |
 
 ---
 
